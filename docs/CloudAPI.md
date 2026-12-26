@@ -130,6 +130,7 @@ Method | HTTP request | Description
 [**CloudServersDetachIpv4Create**](CloudAPI.md#CloudServersDetachIpv4Create) | **Post** /api/cloud/servers/{id}/detach-ipv4/ | 
 [**CloudServersDetachIpv6Create**](CloudAPI.md#CloudServersDetachIpv6Create) | **Post** /api/cloud/servers/{id}/detach-ipv6/ | 
 [**CloudServersList**](CloudAPI.md#CloudServersList) | **Get** /api/cloud/servers/ | 
+[**CloudServersModifyGenerationCreate**](CloudAPI.md#CloudServersModifyGenerationCreate) | **Post** /api/cloud/servers/{id}/modify-generation/ | 
 [**CloudServersModifyPackageCreate**](CloudAPI.md#CloudServersModifyPackageCreate) | **Post** /api/cloud/servers/{id}/modify-package/ | 
 [**CloudServersMonitoringEventsList**](CloudAPI.md#CloudServersMonitoringEventsList) | **Get** /api/cloud/servers/{id}/monitoring/events/ | 
 [**CloudServersMonitoringRetrieve**](CloudAPI.md#CloudServersMonitoringRetrieve) | **Get** /api/cloud/servers/{id}/monitoring/ | 
@@ -9100,6 +9101,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CloudServersModifyGenerationCreate
+
+> ServerGenerationResponse CloudServersModifyGenerationCreate(ctx, id).ServerGenerationUpgradeRequest(serverGenerationUpgradeRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pidginhost/sdk-go"
+)
+
+func main() {
+	id := int32(56) // int32 | A unique integer value identifying this virtual machine.
+	serverGenerationUpgradeRequest := *openapiclient.NewServerGenerationUpgradeRequest("Generation_example") // ServerGenerationUpgradeRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CloudAPI.CloudServersModifyGenerationCreate(context.Background(), id).ServerGenerationUpgradeRequest(serverGenerationUpgradeRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAPI.CloudServersModifyGenerationCreate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CloudServersModifyGenerationCreate`: ServerGenerationResponse
+	fmt.Fprintf(os.Stdout, "Response from `CloudAPI.CloudServersModifyGenerationCreate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** | A unique integer value identifying this virtual machine. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCloudServersModifyGenerationCreateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **serverGenerationUpgradeRequest** | [**ServerGenerationUpgradeRequest**](ServerGenerationUpgradeRequest.md) |  | 
+
+### Return type
+
+[**ServerGenerationResponse**](ServerGenerationResponse.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CloudServersModifyPackageCreate
 
 > ServerUpgradeResponse CloudServersModifyPackageCreate(ctx, id).ServerProductUpgradeRequest(serverProductUpgradeRequest).Execute()
@@ -10728,7 +10801,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -11297,7 +11370,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

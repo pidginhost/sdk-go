@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **City** | Pointer to **string** |  | [optional] 
 **Region** | Pointer to **string** |  | [optional] 
 **Zipcode** | Pointer to **string** |  | [optional] 
-**Address** | Pointer to **string** |  | [optional] 
+**Address** | **string** |  | 
 **RegionFk** | Pointer to **NullableInt32** |  | [optional] 
 **LocalityFk** | Pointer to **NullableInt32** |  | [optional] 
 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewAddressRequest
 
-`func NewAddressRequest(country CountryEnum, ) *AddressRequest`
+`func NewAddressRequest(country CountryEnum, address string, ) *AddressRequest`
 
 NewAddressRequest instantiates a new AddressRequest object
 This constructor will assign default values to properties that have it defined,
@@ -145,11 +145,6 @@ and a boolean to check if the value has been set.
 
 SetAddress sets Address field to given value.
 
-### HasAddress
-
-`func (o *AddressRequest) HasAddress() bool`
-
-HasAddress returns a boolean if a field has been set.
 
 ### GetRegionFk
 

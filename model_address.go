@@ -27,7 +27,7 @@ type Address struct {
 	City *string `json:"city,omitempty"`
 	Region *string `json:"region,omitempty"`
 	Zipcode *string `json:"zipcode,omitempty"`
-	Address *string `json:"address,omitempty"`
+	Address string `json:"address"`
 	RegionFk NullableInt32 `json:"region_fk,omitempty"`
 	LocalityFk NullableInt32 `json:"locality_fk,omitempty"`
 }
@@ -38,10 +38,11 @@ type _Address Address
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAddress(id int32, country CountryEnum) *Address {
+func NewAddress(id int32, country CountryEnum, address string) *Address {
 	this := Address{}
 	this.Id = id
 	this.Country = country
+	this.Address = address
 	return &this
 }
 
@@ -197,36 +198,28 @@ func (o *Address) SetZipcode(v string) {
 	o.Zipcode = &v
 }
 
-// GetAddress returns the Address field value if set, zero value otherwise.
+// GetAddress returns the Address field value
 func (o *Address) GetAddress() string {
-	if o == nil || IsNil(o.Address) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Address
+
+	return o.Address
 }
 
-// GetAddressOk returns a tuple with the Address field value if set, nil otherwise
+// GetAddressOk returns a tuple with the Address field value
 // and a boolean to check if the value has been set.
 func (o *Address) GetAddressOk() (*string, bool) {
-	if o == nil || IsNil(o.Address) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Address, true
+	return &o.Address, true
 }
 
-// HasAddress returns a boolean if a field has been set.
-func (o *Address) HasAddress() bool {
-	if o != nil && !IsNil(o.Address) {
-		return true
-	}
-
-	return false
-}
-
-// SetAddress gets a reference to the given string and assigns it to the Address field.
+// SetAddress sets field value
 func (o *Address) SetAddress(v string) {
-	o.Address = &v
+	o.Address = v
 }
 
 // GetRegionFk returns the RegionFk field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -334,9 +327,7 @@ func (o Address) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Zipcode) {
 		toSerialize["zipcode"] = o.Zipcode
 	}
-	if !IsNil(o.Address) {
-		toSerialize["address"] = o.Address
-	}
+	toSerialize["address"] = o.Address
 	if o.RegionFk.IsSet() {
 		toSerialize["region_fk"] = o.RegionFk.Get()
 	}
@@ -353,6 +344,7 @@ func (o *Address) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"id",
 		"country",
+		"address",
 	}
 
 	allProperties := make(map[string]interface{})

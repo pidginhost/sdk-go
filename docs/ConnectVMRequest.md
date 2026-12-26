@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Server** | **int32** | VM resource PK or hostname | 
+**Server** | **int32** | VM resource PK | 
 
 ## Methods
 

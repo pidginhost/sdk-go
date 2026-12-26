@@ -5,6 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Billing** | [**NullableResourceBilling**](ResourceBilling.md) |  | [readonly] 
+**Type** | **string** |  | [readonly] 
+**Panel** | **string** |  | [readonly] 
+**Operations** | **[]string** |  | [readonly] 
+**Hosting** | Pointer to [**ServiceHostingStatus**](ServiceHostingStatus.md) |  | [optional] 
 **Id** | **int32** |  | [readonly] 
 **Hostname** | **string** |  | [readonly] 
 **Status** | [**ServiceStatusEnum**](ServiceStatusEnum.md) |  | [readonly] 
@@ -20,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewHostingService
 
-`func NewHostingService(billing NullableResourceBilling, id int32, hostname string, status ServiceStatusEnum, price string, nextInvoice string, created string, billingCycle string, packageName NullableString, nodeUrl NullableString, username NullableString, ) *HostingService`
+`func NewHostingService(billing NullableResourceBilling, type_ string, panel string, operations []string, id int32, hostname string, status ServiceStatusEnum, price string, nextInvoice string, created string, billingCycle string, packageName NullableString, nodeUrl NullableString, username NullableString, ) *HostingService`
 
 NewHostingService instantiates a new HostingService object
 This constructor will assign default values to properties that have it defined,
@@ -65,6 +69,91 @@ SetBilling sets Billing field to given value.
 `func (o *HostingService) UnsetBilling()`
 
 UnsetBilling ensures that no value is present for Billing, not even an explicit nil
+### GetType
+
+`func (o *HostingService) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *HostingService) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *HostingService) SetType(v string)`
+
+SetType sets Type field to given value.
+
+
+### GetPanel
+
+`func (o *HostingService) GetPanel() string`
+
+GetPanel returns the Panel field if non-nil, zero value otherwise.
+
+### GetPanelOk
+
+`func (o *HostingService) GetPanelOk() (*string, bool)`
+
+GetPanelOk returns a tuple with the Panel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPanel
+
+`func (o *HostingService) SetPanel(v string)`
+
+SetPanel sets Panel field to given value.
+
+
+### GetOperations
+
+`func (o *HostingService) GetOperations() []string`
+
+GetOperations returns the Operations field if non-nil, zero value otherwise.
+
+### GetOperationsOk
+
+`func (o *HostingService) GetOperationsOk() (*[]string, bool)`
+
+GetOperationsOk returns a tuple with the Operations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperations
+
+`func (o *HostingService) SetOperations(v []string)`
+
+SetOperations sets Operations field to given value.
+
+
+### GetHosting
+
+`func (o *HostingService) GetHosting() ServiceHostingStatus`
+
+GetHosting returns the Hosting field if non-nil, zero value otherwise.
+
+### GetHostingOk
+
+`func (o *HostingService) GetHostingOk() (*ServiceHostingStatus, bool)`
+
+GetHostingOk returns a tuple with the Hosting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHosting
+
+`func (o *HostingService) SetHosting(v ServiceHostingStatus)`
+
+SetHosting sets Hosting field to given value.
+
+### HasHosting
+
+`func (o *HostingService) HasHosting() bool`
+
+HasHosting returns a boolean if a field has been set.
+
 ### GetId
 
 `func (o *HostingService) GetId() int32`

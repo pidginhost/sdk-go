@@ -20,9 +20,13 @@ import (
 // checks if the HostingService type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HostingService{}
 
-// HostingService Read-only serializer for shared/cPanel hosting services.
+// HostingService Read-only serializer for web and static hosting services.
 type HostingService struct {
 	Billing NullableResourceBilling `json:"billing"`
+	Type string `json:"type"`
+	Panel string `json:"panel"`
+	Operations []string `json:"operations"`
+	Hosting *ServiceHostingStatus `json:"hosting,omitempty"`
 	Id int32 `json:"id"`
 	Hostname string `json:"hostname"`
 	Status ServiceStatusEnum `json:"status"`
@@ -42,9 +46,12 @@ type _HostingService HostingService
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHostingService(billing NullableResourceBilling, id int32, hostname string, status ServiceStatusEnum, price string, nextInvoice string, created string, billingCycle string, packageName NullableString, nodeUrl NullableString, username NullableString) *HostingService {
+func NewHostingService(billing NullableResourceBilling, type_ string, panel string, operations []string, id int32, hostname string, status ServiceStatusEnum, price string, nextInvoice string, created string, billingCycle string, packageName NullableString, nodeUrl NullableString, username NullableString) *HostingService {
 	this := HostingService{}
 	this.Billing = billing
+	this.Type = type_
+	this.Panel = panel
+	this.Operations = operations
 	this.Id = id
 	this.Hostname = hostname
 	this.Status = status
@@ -90,6 +97,110 @@ func (o *HostingService) GetBillingOk() (*ResourceBilling, bool) {
 // SetBilling sets field value
 func (o *HostingService) SetBilling(v ResourceBilling) {
 	o.Billing.Set(&v)
+}
+
+// GetType returns the Type field value
+func (o *HostingService) GetType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *HostingService) GetTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *HostingService) SetType(v string) {
+	o.Type = v
+}
+
+// GetPanel returns the Panel field value
+func (o *HostingService) GetPanel() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Panel
+}
+
+// GetPanelOk returns a tuple with the Panel field value
+// and a boolean to check if the value has been set.
+func (o *HostingService) GetPanelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Panel, true
+}
+
+// SetPanel sets field value
+func (o *HostingService) SetPanel(v string) {
+	o.Panel = v
+}
+
+// GetOperations returns the Operations field value
+func (o *HostingService) GetOperations() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.Operations
+}
+
+// GetOperationsOk returns a tuple with the Operations field value
+// and a boolean to check if the value has been set.
+func (o *HostingService) GetOperationsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Operations, true
+}
+
+// SetOperations sets field value
+func (o *HostingService) SetOperations(v []string) {
+	o.Operations = v
+}
+
+// GetHosting returns the Hosting field value if set, zero value otherwise.
+func (o *HostingService) GetHosting() ServiceHostingStatus {
+	if o == nil || IsNil(o.Hosting) {
+		var ret ServiceHostingStatus
+		return ret
+	}
+	return *o.Hosting
+}
+
+// GetHostingOk returns a tuple with the Hosting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HostingService) GetHostingOk() (*ServiceHostingStatus, bool) {
+	if o == nil || IsNil(o.Hosting) {
+		return nil, false
+	}
+	return o.Hosting, true
+}
+
+// HasHosting returns a boolean if a field has been set.
+func (o *HostingService) HasHosting() bool {
+	if o != nil && !IsNil(o.Hosting) {
+		return true
+	}
+
+	return false
+}
+
+// SetHosting gets a reference to the given ServiceHostingStatus and assigns it to the Hosting field.
+func (o *HostingService) SetHosting(v ServiceHostingStatus) {
+	o.Hosting = &v
 }
 
 // GetId returns the Id field value
@@ -349,6 +460,12 @@ func (o HostingService) MarshalJSON() ([]byte, error) {
 func (o HostingService) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["billing"] = o.Billing.Get()
+	toSerialize["type"] = o.Type
+	toSerialize["panel"] = o.Panel
+	toSerialize["operations"] = o.Operations
+	if !IsNil(o.Hosting) {
+		toSerialize["hosting"] = o.Hosting
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["hostname"] = o.Hostname
 	toSerialize["status"] = o.Status
@@ -368,6 +485,9 @@ func (o *HostingService) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"billing",
+		"type",
+		"panel",
+		"operations",
 		"id",
 		"hostname",
 		"status",

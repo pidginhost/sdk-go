@@ -23,6 +23,7 @@ var _ MappedNullable = &DeactivateFreeDNSResponse{}
 // DeactivateFreeDNSResponse struct for DeactivateFreeDNSResponse
 type DeactivateFreeDNSResponse struct {
 	Message string `json:"message"`
+	Warning *string `json:"warning,omitempty"`
 }
 
 type _DeactivateFreeDNSResponse DeactivateFreeDNSResponse
@@ -69,6 +70,38 @@ func (o *DeactivateFreeDNSResponse) SetMessage(v string) {
 	o.Message = v
 }
 
+// GetWarning returns the Warning field value if set, zero value otherwise.
+func (o *DeactivateFreeDNSResponse) GetWarning() string {
+	if o == nil || IsNil(o.Warning) {
+		var ret string
+		return ret
+	}
+	return *o.Warning
+}
+
+// GetWarningOk returns a tuple with the Warning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeactivateFreeDNSResponse) GetWarningOk() (*string, bool) {
+	if o == nil || IsNil(o.Warning) {
+		return nil, false
+	}
+	return o.Warning, true
+}
+
+// HasWarning returns a boolean if a field has been set.
+func (o *DeactivateFreeDNSResponse) HasWarning() bool {
+	if o != nil && !IsNil(o.Warning) {
+		return true
+	}
+
+	return false
+}
+
+// SetWarning gets a reference to the given string and assigns it to the Warning field.
+func (o *DeactivateFreeDNSResponse) SetWarning(v string) {
+	o.Warning = &v
+}
+
 func (o DeactivateFreeDNSResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -80,6 +113,9 @@ func (o DeactivateFreeDNSResponse) MarshalJSON() ([]byte, error) {
 func (o DeactivateFreeDNSResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message"] = o.Message
+	if !IsNil(o.Warning) {
+		toSerialize["warning"] = o.Warning
+	}
 	return toSerialize, nil
 }
 

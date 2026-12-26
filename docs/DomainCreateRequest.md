@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Domain** | **string** | Domain with tld, ex: example.com | 
-**Nameservers** | Pointer to **string** | List of 2-5 name-servers separated by comma. | [optional] 
+**Nameservers** | **string** | List of 2-5 name-servers separated by comma. | 
 **Years** | Pointer to **int32** |  | [optional] [default to 1]
 
 ## Methods
 
 ### NewDomainCreateRequest
 
-`func NewDomainCreateRequest(domain string, ) *DomainCreateRequest`
+`func NewDomainCreateRequest(domain string, nameservers string, ) *DomainCreateRequest`
 
 NewDomainCreateRequest instantiates a new DomainCreateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -66,11 +66,6 @@ and a boolean to check if the value has been set.
 
 SetNameservers sets Nameservers field to given value.
 
-### HasNameservers
-
-`func (o *DomainCreateRequest) HasNameservers() bool`
-
-HasNameservers returns a boolean if a field has been set.
 
 ### GetYears
 

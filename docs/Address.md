@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **City** | Pointer to **string** |  | [optional] 
 **Region** | Pointer to **string** |  | [optional] 
 **Zipcode** | Pointer to **string** |  | [optional] 
-**Address** | Pointer to **string** |  | [optional] 
+**Address** | **string** |  | 
 **RegionFk** | Pointer to **NullableInt32** |  | [optional] 
 **LocalityFk** | Pointer to **NullableInt32** |  | [optional] 
 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewAddress
 
-`func NewAddress(id int32, country CountryEnum, ) *Address`
+`func NewAddress(id int32, country CountryEnum, address string, ) *Address`
 
 NewAddress instantiates a new Address object
 This constructor will assign default values to properties that have it defined,
@@ -166,11 +166,6 @@ and a boolean to check if the value has been set.
 
 SetAddress sets Address field to given value.
 
-### HasAddress
-
-`func (o *Address) HasAddress() bool`
-
-HasAddress returns a boolean if a field has been set.
 
 ### GetRegionFk
 

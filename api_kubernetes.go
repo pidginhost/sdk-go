@@ -1525,9 +1525,10 @@ func (r ApiKubernetesClustersHttproutesDestroyRequest) Execute() (*http.Response
 /*
 KubernetesClustersHttproutesDestroy Method for KubernetesClustersHttproutesDestroy
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -1643,9 +1644,10 @@ func (r ApiKubernetesClustersHttproutesListRequest) Execute() (*PaginatedHTTPRou
 /*
 KubernetesClustersHttproutesList Method for KubernetesClustersHttproutesList
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -1895,9 +1897,10 @@ func (r ApiKubernetesClustersHttproutesRetrieveRequest) Execute() (*HTTPRoute, *
 /*
 KubernetesClustersHttproutesRetrieve Method for KubernetesClustersHttproutesRetrieve
 
-ViewSet for managing HTTPRoute resources.
+Manage HTTP routes through the Gateway.
 
-HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+New routes use HTTP by default. To use HTTPS, first add a listener
+named https with your own certificate, then set enable_tls to true.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -2355,6 +2358,27 @@ func (a *KubernetesAPIService) KubernetesClustersKubeconfigCreateExecute(r ApiKu
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -2471,6 +2495,27 @@ func (a *KubernetesAPIService) KubernetesClustersKubeconfigRetrieveExecute(r Api
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v string
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

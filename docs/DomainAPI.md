@@ -326,7 +326,7 @@ import (
 )
 
 func main() {
-	domainCreateRequest := *openapiclient.NewDomainCreateRequest("Domain_example") // DomainCreateRequest | 
+	domainCreateRequest := *openapiclient.NewDomainCreateRequest("Domain_example", "Nameservers_example") // DomainCreateRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

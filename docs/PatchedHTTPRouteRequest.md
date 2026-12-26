@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **BackendServicePort** | Pointer to **int32** | Port of the backend Service | [optional] 
 **BackendNamespace** | Pointer to **string** | Namespace of the backend Service | [optional] [default to "default"]
 **PathPrefix** | Pointer to **string** | Path prefix to match (default: /) | [optional] [default to "/"]
-**EnableTls** | Pointer to **bool** | Enable TLS termination with automatic certificate issuance | [optional] [default to true]
+**EnableTls** | Pointer to **bool** | Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows. | [optional] 
 
 ## Methods
 

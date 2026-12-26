@@ -18,7 +18,7 @@ import (
 // checks if the PatchedHTTPRouteRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PatchedHTTPRouteRequest{}
 
-// PatchedHTTPRouteRequest Serializer for HTTPRoute resources with automatic certificate issuance.
+// PatchedHTTPRouteRequest New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
 type PatchedHTTPRouteRequest struct {
 	Name *string `json:"name,omitempty"`
 	Namespace *string `json:"namespace,omitempty"`
@@ -32,7 +32,7 @@ type PatchedHTTPRouteRequest struct {
 	BackendNamespace *string `json:"backend_namespace,omitempty"`
 	// Path prefix to match (default: /)
 	PathPrefix *string `json:"path_prefix,omitempty"`
-	// Enable TLS termination with automatic certificate issuance
+	// Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.
 	EnableTls *bool `json:"enable_tls,omitempty"`
 }
 
@@ -46,8 +46,6 @@ func NewPatchedHTTPRouteRequest() *PatchedHTTPRouteRequest {
 	this.BackendNamespace = &backendNamespace
 	var pathPrefix string = "/"
 	this.PathPrefix = &pathPrefix
-	var enableTls bool = true
-	this.EnableTls = &enableTls
 	return &this
 }
 
@@ -60,8 +58,6 @@ func NewPatchedHTTPRouteRequestWithDefaults() *PatchedHTTPRouteRequest {
 	this.BackendNamespace = &backendNamespace
 	var pathPrefix string = "/"
 	this.PathPrefix = &pathPrefix
-	var enableTls bool = true
-	this.EnableTls = &enableTls
 	return &this
 }
 

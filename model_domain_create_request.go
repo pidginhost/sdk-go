@@ -25,7 +25,7 @@ type DomainCreateRequest struct {
 	// Domain with tld, ex: example.com
 	Domain string `json:"domain"`
 	// List of 2-5 name-servers separated by comma.
-	Nameservers *string `json:"nameservers,omitempty"`
+	Nameservers string `json:"nameservers"`
 	Years *int32 `json:"years,omitempty"`
 }
 
@@ -35,9 +35,10 @@ type _DomainCreateRequest DomainCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDomainCreateRequest(domain string) *DomainCreateRequest {
+func NewDomainCreateRequest(domain string, nameservers string) *DomainCreateRequest {
 	this := DomainCreateRequest{}
 	this.Domain = domain
+	this.Nameservers = nameservers
 	var years int32 = 1
 	this.Years = &years
 	return &this
@@ -77,36 +78,28 @@ func (o *DomainCreateRequest) SetDomain(v string) {
 	o.Domain = v
 }
 
-// GetNameservers returns the Nameservers field value if set, zero value otherwise.
+// GetNameservers returns the Nameservers field value
 func (o *DomainCreateRequest) GetNameservers() string {
-	if o == nil || IsNil(o.Nameservers) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Nameservers
+
+	return o.Nameservers
 }
 
-// GetNameserversOk returns a tuple with the Nameservers field value if set, nil otherwise
+// GetNameserversOk returns a tuple with the Nameservers field value
 // and a boolean to check if the value has been set.
 func (o *DomainCreateRequest) GetNameserversOk() (*string, bool) {
-	if o == nil || IsNil(o.Nameservers) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Nameservers, true
+	return &o.Nameservers, true
 }
 
-// HasNameservers returns a boolean if a field has been set.
-func (o *DomainCreateRequest) HasNameservers() bool {
-	if o != nil && !IsNil(o.Nameservers) {
-		return true
-	}
-
-	return false
-}
-
-// SetNameservers gets a reference to the given string and assigns it to the Nameservers field.
+// SetNameservers sets field value
 func (o *DomainCreateRequest) SetNameservers(v string) {
-	o.Nameservers = &v
+	o.Nameservers = v
 }
 
 // GetYears returns the Years field value if set, zero value otherwise.
@@ -152,9 +145,7 @@ func (o DomainCreateRequest) MarshalJSON() ([]byte, error) {
 func (o DomainCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["domain"] = o.Domain
-	if !IsNil(o.Nameservers) {
-		toSerialize["nameservers"] = o.Nameservers
-	}
+	toSerialize["nameservers"] = o.Nameservers
 	if !IsNil(o.Years) {
 		toSerialize["years"] = o.Years
 	}
@@ -167,6 +158,7 @@ func (o *DomainCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"domain",
+		"nameservers",
 	}
 
 	allProperties := make(map[string]interface{})

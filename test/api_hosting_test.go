@@ -26,7 +26,7 @@ func Test_pidginhostsdk_HostingAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id string
+		var id int32
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingHostingChangePasswordCreate(context.Background(), id).Execute()
 
@@ -52,9 +52,278 @@ func Test_pidginhostsdk_HostingAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id string
+		var id int32
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingHostingRetrieve(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesCreate(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesDeploysCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesDeploysCreate(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesDeploysRetrieve", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var deployId string
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesDeploysRetrieve(context.Background(), deployId, domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesDestroy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		httpRes, err := apiClient.HostingAPI.HostingHostingSitesDestroy(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesInventoryCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesInventoryCreate(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesList(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesNamesCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesNamesCreate(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesNamesDestroy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+		var name string
+
+		httpRes, err := apiClient.HostingAPI.HostingHostingSitesNamesDestroy(context.Background(), domain, id, name).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesNamesList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesNamesList(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesNamesProveCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+		var name string
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesNamesProveCreate(context.Background(), domain, id, name).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesPartialUpdate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesPartialUpdate(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesReleasesActivateCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+		var releaseId string
+
+		httpRes, err := apiClient.HostingAPI.HostingHostingSitesReleasesActivateCreate(context.Background(), domain, id, releaseId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesReleasesDestroy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+		var releaseId string
+
+		httpRes, err := apiClient.HostingAPI.HostingHostingSitesReleasesDestroy(context.Background(), domain, id, releaseId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesReleasesList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesReleasesList(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesRetrieve", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesRetrieve(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesTokensCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesTokensCreate(context.Background(), domain, id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesTokensDestroy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+		var tokenId string
+
+		httpRes, err := apiClient.HostingAPI.HostingHostingSitesTokensDestroy(context.Background(), domain, id, tokenId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingSitesTokensList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingSitesTokensList(context.Background(), domain, id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -66,7 +335,7 @@ func Test_pidginhostsdk_HostingAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id string
+		var id int32
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingHostingUpgradeOptionsRetrieve(context.Background(), id).Execute()
 
@@ -80,7 +349,7 @@ func Test_pidginhostsdk_HostingAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var id string
+		var id int32
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingHostingUsageRetrieve(context.Background(), id).Execute()
 

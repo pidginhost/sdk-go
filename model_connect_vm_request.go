@@ -22,7 +22,7 @@ var _ MappedNullable = &ConnectVMRequest{}
 
 // ConnectVMRequest struct for ConnectVMRequest
 type ConnectVMRequest struct {
-	// VM resource PK or hostname
+	// VM resource PK
 	Server int32 `json:"server"`
 }
 

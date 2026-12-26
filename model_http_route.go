@@ -20,7 +20,7 @@ import (
 // checks if the HTTPRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HTTPRoute{}
 
-// HTTPRoute Serializer for HTTPRoute resources with automatic certificate issuance.
+// HTTPRoute New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
 type HTTPRoute struct {
 	Id int32 `json:"id"`
 	Name string `json:"name"`
@@ -35,7 +35,7 @@ type HTTPRoute struct {
 	BackendNamespace *string `json:"backend_namespace,omitempty"`
 	// Path prefix to match (default: /)
 	PathPrefix *string `json:"path_prefix,omitempty"`
-	// Enable TLS termination with automatic certificate issuance
+	// Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.
 	EnableTls *bool `json:"enable_tls,omitempty"`
 	StatusReady NullableBool `json:"status_ready"`
 	StatusMessage string `json:"status_message"`
@@ -60,8 +60,6 @@ func NewHTTPRoute(id int32, name string, hostnames []string, backendServiceName 
 	this.BackendNamespace = &backendNamespace
 	var pathPrefix string = "/"
 	this.PathPrefix = &pathPrefix
-	var enableTls bool = true
-	this.EnableTls = &enableTls
 	this.StatusReady = statusReady
 	this.StatusMessage = statusMessage
 	this.Created = created
@@ -78,8 +76,6 @@ func NewHTTPRouteWithDefaults() *HTTPRoute {
 	this.BackendNamespace = &backendNamespace
 	var pathPrefix string = "/"
 	this.PathPrefix = &pathPrefix
-	var enableTls bool = true
-	this.EnableTls = &enableTls
 	return &this
 }
 
