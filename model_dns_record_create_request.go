@@ -38,7 +38,7 @@ type DNSRecordCreateRequest struct {
 	Preference *int32 `json:"preference,omitempty"`
 	// TXT record data.
 	Txtdata *string `json:"txtdata,omitempty"`
-	// Unencoded TXT value.
+	// 1 when txtdata is plain text, 0 when it is already in zone file format (TXT).
 	Unencoded *string `json:"unencoded,omitempty"`
 	// SRV target host.
 	Target *string `json:"target,omitempty"`

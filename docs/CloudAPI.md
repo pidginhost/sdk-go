@@ -8136,7 +8136,7 @@ Name | Type | Description  | Notes
 
 ## CloudServerPackagesByGenerationRetrieve
 
-> ServerProduct CloudServerPackagesByGenerationRetrieve(ctx).Execute()
+> map[string][]GenerationPackage CloudServerPackagesByGenerationRetrieve(ctx).Execute()
 
 
 
@@ -8163,7 +8163,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `CloudAPI.CloudServerPackagesByGenerationRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CloudServerPackagesByGenerationRetrieve`: ServerProduct
+	// response from `CloudServerPackagesByGenerationRetrieve`: map[string][]GenerationPackage
 	fmt.Fprintf(os.Stdout, "Response from `CloudAPI.CloudServerPackagesByGenerationRetrieve`: %v\n", resp)
 }
 ```
@@ -8179,7 +8179,7 @@ Other parameters are passed through a pointer to a apiCloudServerPackagesByGener
 
 ### Return type
 
-[**ServerProduct**](ServerProduct.md)
+[**map[string][]GenerationPackage**](array.md)
 
 ### Authorization
 

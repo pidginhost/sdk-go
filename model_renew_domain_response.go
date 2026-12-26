@@ -17,59 +17,59 @@ import (
 	"fmt"
 )
 
-// checks if the RenewDomain type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &RenewDomain{}
+// checks if the RenewDomainResponse type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &RenewDomainResponse{}
 
-// RenewDomain struct for RenewDomain
-type RenewDomain struct {
-	Years int32 `json:"years"`
+// RenewDomainResponse struct for RenewDomainResponse
+type RenewDomainResponse struct {
+	Status string `json:"status"`
 }
 
-type _RenewDomain RenewDomain
+type _RenewDomainResponse RenewDomainResponse
 
-// NewRenewDomain instantiates a new RenewDomain object
+// NewRenewDomainResponse instantiates a new RenewDomainResponse object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRenewDomain(years int32) *RenewDomain {
-	this := RenewDomain{}
-	this.Years = years
+func NewRenewDomainResponse(status string) *RenewDomainResponse {
+	this := RenewDomainResponse{}
+	this.Status = status
 	return &this
 }
 
-// NewRenewDomainWithDefaults instantiates a new RenewDomain object
+// NewRenewDomainResponseWithDefaults instantiates a new RenewDomainResponse object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewRenewDomainWithDefaults() *RenewDomain {
-	this := RenewDomain{}
+func NewRenewDomainResponseWithDefaults() *RenewDomainResponse {
+	this := RenewDomainResponse{}
 	return &this
 }
 
-// GetYears returns the Years field value
-func (o *RenewDomain) GetYears() int32 {
+// GetStatus returns the Status field value
+func (o *RenewDomainResponse) GetStatus() string {
 	if o == nil {
-		var ret int32
+		var ret string
 		return ret
 	}
 
-	return o.Years
+	return o.Status
 }
 
-// GetYearsOk returns a tuple with the Years field value
+// GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *RenewDomain) GetYearsOk() (*int32, bool) {
+func (o *RenewDomainResponse) GetStatusOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Years, true
+	return &o.Status, true
 }
 
-// SetYears sets field value
-func (o *RenewDomain) SetYears(v int32) {
-	o.Years = v
+// SetStatus sets field value
+func (o *RenewDomainResponse) SetStatus(v string) {
+	o.Status = v
 }
 
-func (o RenewDomain) MarshalJSON() ([]byte, error) {
+func (o RenewDomainResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -77,18 +77,18 @@ func (o RenewDomain) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o RenewDomain) ToMap() (map[string]interface{}, error) {
+func (o RenewDomainResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["years"] = o.Years
+	toSerialize["status"] = o.Status
 	return toSerialize, nil
 }
 
-func (o *RenewDomain) UnmarshalJSON(data []byte) (err error) {
+func (o *RenewDomainResponse) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"years",
+		"status",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -105,52 +105,52 @@ func (o *RenewDomain) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varRenewDomain := _RenewDomain{}
+	varRenewDomainResponse := _RenewDomainResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	err = decoder.Decode(&varRenewDomain)
+	err = decoder.Decode(&varRenewDomainResponse)
 
 	if err != nil {
 		return err
 	}
 
-	*o = RenewDomain(varRenewDomain)
+	*o = RenewDomainResponse(varRenewDomainResponse)
 
 	return err
 }
 
-type NullableRenewDomain struct {
-	value *RenewDomain
+type NullableRenewDomainResponse struct {
+	value *RenewDomainResponse
 	isSet bool
 }
 
-func (v NullableRenewDomain) Get() *RenewDomain {
+func (v NullableRenewDomainResponse) Get() *RenewDomainResponse {
 	return v.value
 }
 
-func (v *NullableRenewDomain) Set(val *RenewDomain) {
+func (v *NullableRenewDomainResponse) Set(val *RenewDomainResponse) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableRenewDomain) IsSet() bool {
+func (v NullableRenewDomainResponse) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableRenewDomain) Unset() {
+func (v *NullableRenewDomainResponse) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableRenewDomain(val *RenewDomain) *NullableRenewDomain {
-	return &NullableRenewDomain{value: val, isSet: true}
+func NewNullableRenewDomainResponse(val *RenewDomainResponse) *NullableRenewDomainResponse {
+	return &NullableRenewDomainResponse{value: val, isSet: true}
 }
 
-func (v NullableRenewDomain) MarshalJSON() ([]byte, error) {
+func (v NullableRenewDomainResponse) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableRenewDomain) UnmarshalJSON(src []byte) error {
+func (v *NullableRenewDomainResponse) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

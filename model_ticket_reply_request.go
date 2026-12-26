@@ -13,7 +13,6 @@ package pidginhostsdk
 
 import (
 	"encoding/json"
-	"os"
 	"bytes"
 	"fmt"
 )
@@ -24,7 +23,6 @@ var _ MappedNullable = &TicketReplyRequest{}
 // TicketReplyRequest struct for TicketReplyRequest
 type TicketReplyRequest struct {
 	Message string `json:"message"`
-	Attachment **os.File `json:"attachment,omitempty"`
 }
 
 type _TicketReplyRequest TicketReplyRequest
@@ -71,38 +69,6 @@ func (o *TicketReplyRequest) SetMessage(v string) {
 	o.Message = v
 }
 
-// GetAttachment returns the Attachment field value if set, zero value otherwise.
-func (o *TicketReplyRequest) GetAttachment() *os.File {
-	if o == nil || IsNil(o.Attachment) {
-		var ret *os.File
-		return ret
-	}
-	return *o.Attachment
-}
-
-// GetAttachmentOk returns a tuple with the Attachment field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *TicketReplyRequest) GetAttachmentOk() (**os.File, bool) {
-	if o == nil || IsNil(o.Attachment) {
-		return nil, false
-	}
-	return o.Attachment, true
-}
-
-// HasAttachment returns a boolean if a field has been set.
-func (o *TicketReplyRequest) HasAttachment() bool {
-	if o != nil && !IsNil(o.Attachment) {
-		return true
-	}
-
-	return false
-}
-
-// SetAttachment gets a reference to the given *os.File and assigns it to the Attachment field.
-func (o *TicketReplyRequest) SetAttachment(v *os.File) {
-	o.Attachment = &v
-}
-
 func (o TicketReplyRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -114,9 +80,6 @@ func (o TicketReplyRequest) MarshalJSON() ([]byte, error) {
 func (o TicketReplyRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message"] = o.Message
-	if !IsNil(o.Attachment) {
-		toSerialize["attachment"] = o.Attachment
-	}
 	return toSerialize, nil
 }
 

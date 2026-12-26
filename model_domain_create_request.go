@@ -27,6 +27,10 @@ type DomainCreateRequest struct {
 	// List of 2-5 name-servers separated by comma.
 	Nameservers string `json:"nameservers"`
 	Years *int32 `json:"years,omitempty"`
+	Contact DomainRegistrantRequest `json:"contact"`
+	Technical DomainRegistrantRequest `json:"technical"`
+	Admin DomainRegistrantRequest `json:"admin"`
+	Billing DomainRegistrantRequest `json:"billing"`
 }
 
 type _DomainCreateRequest DomainCreateRequest
@@ -35,12 +39,16 @@ type _DomainCreateRequest DomainCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDomainCreateRequest(domain string, nameservers string) *DomainCreateRequest {
+func NewDomainCreateRequest(domain string, nameservers string, contact DomainRegistrantRequest, technical DomainRegistrantRequest, admin DomainRegistrantRequest, billing DomainRegistrantRequest) *DomainCreateRequest {
 	this := DomainCreateRequest{}
 	this.Domain = domain
 	this.Nameservers = nameservers
 	var years int32 = 1
 	this.Years = &years
+	this.Contact = contact
+	this.Technical = technical
+	this.Admin = admin
+	this.Billing = billing
 	return &this
 }
 
@@ -134,6 +142,102 @@ func (o *DomainCreateRequest) SetYears(v int32) {
 	o.Years = &v
 }
 
+// GetContact returns the Contact field value
+func (o *DomainCreateRequest) GetContact() DomainRegistrantRequest {
+	if o == nil {
+		var ret DomainRegistrantRequest
+		return ret
+	}
+
+	return o.Contact
+}
+
+// GetContactOk returns a tuple with the Contact field value
+// and a boolean to check if the value has been set.
+func (o *DomainCreateRequest) GetContactOk() (*DomainRegistrantRequest, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Contact, true
+}
+
+// SetContact sets field value
+func (o *DomainCreateRequest) SetContact(v DomainRegistrantRequest) {
+	o.Contact = v
+}
+
+// GetTechnical returns the Technical field value
+func (o *DomainCreateRequest) GetTechnical() DomainRegistrantRequest {
+	if o == nil {
+		var ret DomainRegistrantRequest
+		return ret
+	}
+
+	return o.Technical
+}
+
+// GetTechnicalOk returns a tuple with the Technical field value
+// and a boolean to check if the value has been set.
+func (o *DomainCreateRequest) GetTechnicalOk() (*DomainRegistrantRequest, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Technical, true
+}
+
+// SetTechnical sets field value
+func (o *DomainCreateRequest) SetTechnical(v DomainRegistrantRequest) {
+	o.Technical = v
+}
+
+// GetAdmin returns the Admin field value
+func (o *DomainCreateRequest) GetAdmin() DomainRegistrantRequest {
+	if o == nil {
+		var ret DomainRegistrantRequest
+		return ret
+	}
+
+	return o.Admin
+}
+
+// GetAdminOk returns a tuple with the Admin field value
+// and a boolean to check if the value has been set.
+func (o *DomainCreateRequest) GetAdminOk() (*DomainRegistrantRequest, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Admin, true
+}
+
+// SetAdmin sets field value
+func (o *DomainCreateRequest) SetAdmin(v DomainRegistrantRequest) {
+	o.Admin = v
+}
+
+// GetBilling returns the Billing field value
+func (o *DomainCreateRequest) GetBilling() DomainRegistrantRequest {
+	if o == nil {
+		var ret DomainRegistrantRequest
+		return ret
+	}
+
+	return o.Billing
+}
+
+// GetBillingOk returns a tuple with the Billing field value
+// and a boolean to check if the value has been set.
+func (o *DomainCreateRequest) GetBillingOk() (*DomainRegistrantRequest, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Billing, true
+}
+
+// SetBilling sets field value
+func (o *DomainCreateRequest) SetBilling(v DomainRegistrantRequest) {
+	o.Billing = v
+}
+
 func (o DomainCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -149,6 +253,10 @@ func (o DomainCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Years) {
 		toSerialize["years"] = o.Years
 	}
+	toSerialize["contact"] = o.Contact
+	toSerialize["technical"] = o.Technical
+	toSerialize["admin"] = o.Admin
+	toSerialize["billing"] = o.Billing
 	return toSerialize, nil
 }
 
@@ -159,6 +267,10 @@ func (o *DomainCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"domain",
 		"nameservers",
+		"contact",
+		"technical",
+		"admin",
+		"billing",
 	}
 
 	allProperties := make(map[string]interface{})

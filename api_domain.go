@@ -1413,7 +1413,7 @@ func (r ApiDomainDomainRenewCreateRequest) RenewDomainRequest(renewDomainRequest
 	return r
 }
 
-func (r ApiDomainDomainRenewCreateRequest) Execute() (*RenewDomain, *http.Response, error) {
+func (r ApiDomainDomainRenewCreateRequest) Execute() (*RenewDomainResponse, *http.Response, error) {
 	return r.ApiService.DomainDomainRenewCreateExecute(r)
 }
 
@@ -1435,13 +1435,13 @@ func (a *DomainAPIService) DomainDomainRenewCreate(ctx context.Context, domain s
 }
 
 // Execute executes the request
-//  @return RenewDomain
-func (a *DomainAPIService) DomainDomainRenewCreateExecute(r ApiDomainDomainRenewCreateRequest) (*RenewDomain, *http.Response, error) {
+//  @return RenewDomainResponse
+func (a *DomainAPIService) DomainDomainRenewCreateExecute(r ApiDomainDomainRenewCreateRequest) (*RenewDomainResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *RenewDomain
+		localVarReturnValue  *RenewDomainResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainAPIService.DomainDomainRenewCreate")
@@ -1657,7 +1657,7 @@ func (r ApiDomainDomainTransferRoDomainCreateRequest) TransferRoDomainRequest(tr
 	return r
 }
 
-func (r ApiDomainDomainTransferRoDomainCreateRequest) Execute() (*TransferRoDomain, *http.Response, error) {
+func (r ApiDomainDomainTransferRoDomainCreateRequest) Execute() (*TransferRoDomainResponse, *http.Response, error) {
 	return r.ApiService.DomainDomainTransferRoDomainCreateExecute(r)
 }
 
@@ -1677,13 +1677,13 @@ func (a *DomainAPIService) DomainDomainTransferRoDomainCreate(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return TransferRoDomain
-func (a *DomainAPIService) DomainDomainTransferRoDomainCreateExecute(r ApiDomainDomainTransferRoDomainCreateRequest) (*TransferRoDomain, *http.Response, error) {
+//  @return TransferRoDomainResponse
+func (a *DomainAPIService) DomainDomainTransferRoDomainCreateExecute(r ApiDomainDomainTransferRoDomainCreateRequest) (*TransferRoDomainResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *TransferRoDomain
+		localVarReturnValue  *TransferRoDomainResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainAPIService.DomainDomainTransferRoDomainCreate")

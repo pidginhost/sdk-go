@@ -14421,14 +14421,14 @@ type ApiCloudServerPackagesByGenerationRetrieveRequest struct {
 	ApiService *CloudAPIService
 }
 
-func (r ApiCloudServerPackagesByGenerationRetrieveRequest) Execute() (*ServerProduct, *http.Response, error) {
+func (r ApiCloudServerPackagesByGenerationRetrieveRequest) Execute() (*map[string][]GenerationPackage, *http.Response, error) {
 	return r.ApiService.CloudServerPackagesByGenerationRetrieveExecute(r)
 }
 
 /*
 CloudServerPackagesByGenerationRetrieve Method for CloudServerPackagesByGenerationRetrieve
 
-List of available server products
+List the packages of every hardware generation with their prices, keyed by generation slug.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCloudServerPackagesByGenerationRetrieveRequest
@@ -14441,13 +14441,13 @@ func (a *CloudAPIService) CloudServerPackagesByGenerationRetrieve(ctx context.Co
 }
 
 // Execute executes the request
-//  @return ServerProduct
-func (a *CloudAPIService) CloudServerPackagesByGenerationRetrieveExecute(r ApiCloudServerPackagesByGenerationRetrieveRequest) (*ServerProduct, *http.Response, error) {
+//  @return map[string][]GenerationPackage
+func (a *CloudAPIService) CloudServerPackagesByGenerationRetrieveExecute(r ApiCloudServerPackagesByGenerationRetrieveRequest) (*map[string][]GenerationPackage, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ServerProduct
+		localVarReturnValue  *map[string][]GenerationPackage
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudAPIService.CloudServerPackagesByGenerationRetrieve")

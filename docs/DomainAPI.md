@@ -326,7 +326,7 @@ import (
 )
 
 func main() {
-	domainCreateRequest := *openapiclient.NewDomainCreateRequest("Domain_example", "Nameservers_example") // DomainCreateRequest | 
+	domainCreateRequest := *openapiclient.NewDomainCreateRequest("Domain_example", "Nameservers_example", *openapiclient.NewDomainRegistrantRequest("FirstName_example", "LastName_example", "Address_example", "City_example", "Region_example", "PostalCode_example", openapiclient.CountryEnum("AF"), "Email_example", "Phone_example"), *openapiclient.NewDomainRegistrantRequest("FirstName_example", "LastName_example", "Address_example", "City_example", "Region_example", "PostalCode_example", openapiclient.CountryEnum("AF"), "Email_example", "Phone_example"), *openapiclient.NewDomainRegistrantRequest("FirstName_example", "LastName_example", "Address_example", "City_example", "Region_example", "PostalCode_example", openapiclient.CountryEnum("AF"), "Email_example", "Phone_example"), *openapiclient.NewDomainRegistrantRequest("FirstName_example", "LastName_example", "Address_example", "City_example", "Region_example", "PostalCode_example", openapiclient.CountryEnum("AF"), "Email_example", "Phone_example")) // DomainCreateRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -800,7 +800,7 @@ Name | Type | Description  | Notes
 
 ## DomainDomainRenewCreate
 
-> RenewDomain DomainDomainRenewCreate(ctx, domain).RenewDomainRequest(renewDomainRequest).Execute()
+> RenewDomainResponse DomainDomainRenewCreate(ctx, domain).RenewDomainRequest(renewDomainRequest).Execute()
 
 
 
@@ -829,7 +829,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DomainAPI.DomainDomainRenewCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DomainDomainRenewCreate`: RenewDomain
+	// response from `DomainDomainRenewCreate`: RenewDomainResponse
 	fmt.Fprintf(os.Stdout, "Response from `DomainAPI.DomainDomainRenewCreate`: %v\n", resp)
 }
 ```
@@ -854,7 +854,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**RenewDomain**](RenewDomain.md)
+[**RenewDomainResponse**](RenewDomainResponse.md)
 
 ### Authorization
 
@@ -942,7 +942,7 @@ Name | Type | Description  | Notes
 
 ## DomainDomainTransferRoDomainCreate
 
-> TransferRoDomain DomainDomainTransferRoDomainCreate(ctx).TransferRoDomainRequest(transferRoDomainRequest).Execute()
+> TransferRoDomainResponse DomainDomainTransferRoDomainCreate(ctx).TransferRoDomainRequest(transferRoDomainRequest).Execute()
 
 
 
@@ -970,7 +970,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `DomainAPI.DomainDomainTransferRoDomainCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DomainDomainTransferRoDomainCreate`: TransferRoDomain
+	// response from `DomainDomainTransferRoDomainCreate`: TransferRoDomainResponse
 	fmt.Fprintf(os.Stdout, "Response from `DomainAPI.DomainDomainTransferRoDomainCreate`: %v\n", resp)
 }
 ```
@@ -990,7 +990,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**TransferRoDomain**](TransferRoDomain.md)
+[**TransferRoDomainResponse**](TransferRoDomainResponse.md)
 
 ### Authorization
 
