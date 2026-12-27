@@ -258,11 +258,41 @@ func (a *SupportAPIService) SupportTicketsCloseCreateExecute(r ApiSupportTickets
 type ApiSupportTicketsCreateRequest struct {
 	ctx context.Context
 	ApiService *SupportAPIService
-	ticketCreateRequest *TicketCreateRequest
+	subject *string
+	department *int32
+	message *string
+	priority *TicketCreatePriorityEnum
+	serviceId *int32
+	attachment *os.File
 }
 
-func (r ApiSupportTicketsCreateRequest) TicketCreateRequest(ticketCreateRequest TicketCreateRequest) ApiSupportTicketsCreateRequest {
-	r.ticketCreateRequest = &ticketCreateRequest
+func (r ApiSupportTicketsCreateRequest) Subject(subject string) ApiSupportTicketsCreateRequest {
+	r.subject = &subject
+	return r
+}
+
+func (r ApiSupportTicketsCreateRequest) Department(department int32) ApiSupportTicketsCreateRequest {
+	r.department = &department
+	return r
+}
+
+func (r ApiSupportTicketsCreateRequest) Message(message string) ApiSupportTicketsCreateRequest {
+	r.message = &message
+	return r
+}
+
+func (r ApiSupportTicketsCreateRequest) Priority(priority TicketCreatePriorityEnum) ApiSupportTicketsCreateRequest {
+	r.priority = &priority
+	return r
+}
+
+func (r ApiSupportTicketsCreateRequest) ServiceId(serviceId int32) ApiSupportTicketsCreateRequest {
+	r.serviceId = &serviceId
+	return r
+}
+
+func (r ApiSupportTicketsCreateRequest) Attachment(attachment *os.File) ApiSupportTicketsCreateRequest {
+	r.attachment = attachment
 	return r
 }
 
@@ -305,12 +335,27 @@ func (a *SupportAPIService) SupportTicketsCreateExecute(r ApiSupportTicketsCreat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.ticketCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("ticketCreateRequest is required and must be specified")
+	if r.subject == nil {
+		return localVarReturnValue, nil, reportError("subject is required and must be specified")
+	}
+	if strlen(*r.subject) < 1 {
+		return localVarReturnValue, nil, reportError("subject must have at least 1 elements")
+	}
+	if strlen(*r.subject) > 1000 {
+		return localVarReturnValue, nil, reportError("subject must have less than 1000 elements")
+	}
+	if r.department == nil {
+		return localVarReturnValue, nil, reportError("department is required and must be specified")
+	}
+	if r.message == nil {
+		return localVarReturnValue, nil, reportError("message is required and must be specified")
+	}
+	if strlen(*r.message) < 1 {
+		return localVarReturnValue, nil, reportError("message must have at least 1 elements")
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json", "multipart/form-data"}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -326,8 +371,35 @@ func (a *SupportAPIService) SupportTicketsCreateExecute(r ApiSupportTicketsCreat
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.ticketCreateRequest
+	parameterAddToHeaderOrQuery(localVarFormParams, "subject", r.subject, "", "")
+	parameterAddToHeaderOrQuery(localVarFormParams, "department", r.department, "", "")
+	if r.priority != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "priority", r.priority, "", "")
+	}
+	if r.serviceId != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "service_id", r.serviceId, "", "")
+	}
+	parameterAddToHeaderOrQuery(localVarFormParams, "message", r.message, "", "")
+	var attachmentLocalVarFormFileName string
+	var attachmentLocalVarFileName     string
+	var attachmentLocalVarFileBytes    []byte
+
+	attachmentLocalVarFormFileName = "attachment"
+	attachmentLocalVarFile := r.attachment
+
+	if attachmentLocalVarFile != nil {
+		if attachmentLocalVarFile.Name() == "" {
+			return localVarReturnValue, nil, reportError("attachment requires a filename")
+		}
+		fbs, err := io.ReadAll(attachmentLocalVarFile)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+
+		attachmentLocalVarFileBytes = fbs
+		attachmentLocalVarFileName = attachmentLocalVarFile.Name()
+		formFiles = append(formFiles, formFile{fileBytes: attachmentLocalVarFileBytes, fileName: attachmentLocalVarFileName, formFileName: attachmentLocalVarFormFileName})
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -744,11 +816,17 @@ type ApiSupportTicketsReplyCreateRequest struct {
 	ctx context.Context
 	ApiService *SupportAPIService
 	id string
-	ticketReplyRequest *TicketReplyRequest
+	message *string
+	attachment *os.File
 }
 
-func (r ApiSupportTicketsReplyCreateRequest) TicketReplyRequest(ticketReplyRequest TicketReplyRequest) ApiSupportTicketsReplyCreateRequest {
-	r.ticketReplyRequest = &ticketReplyRequest
+func (r ApiSupportTicketsReplyCreateRequest) Message(message string) ApiSupportTicketsReplyCreateRequest {
+	r.message = &message
+	return r
+}
+
+func (r ApiSupportTicketsReplyCreateRequest) Attachment(attachment *os.File) ApiSupportTicketsReplyCreateRequest {
+	r.attachment = attachment
 	return r
 }
 
@@ -794,12 +872,15 @@ func (a *SupportAPIService) SupportTicketsReplyCreateExecute(r ApiSupportTickets
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.ticketReplyRequest == nil {
-		return localVarReturnValue, nil, reportError("ticketReplyRequest is required and must be specified")
+	if r.message == nil {
+		return localVarReturnValue, nil, reportError("message is required and must be specified")
+	}
+	if strlen(*r.message) < 1 {
+		return localVarReturnValue, nil, reportError("message must have at least 1 elements")
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json", "multipart/form-data"}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -815,8 +896,27 @@ func (a *SupportAPIService) SupportTicketsReplyCreateExecute(r ApiSupportTickets
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.ticketReplyRequest
+	parameterAddToHeaderOrQuery(localVarFormParams, "message", r.message, "", "")
+	var attachmentLocalVarFormFileName string
+	var attachmentLocalVarFileName     string
+	var attachmentLocalVarFileBytes    []byte
+
+	attachmentLocalVarFormFileName = "attachment"
+	attachmentLocalVarFile := r.attachment
+
+	if attachmentLocalVarFile != nil {
+		if attachmentLocalVarFile.Name() == "" {
+			return localVarReturnValue, nil, reportError("attachment requires a filename")
+		}
+		fbs, err := io.ReadAll(attachmentLocalVarFile)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+
+		attachmentLocalVarFileBytes = fbs
+		attachmentLocalVarFileName = attachmentLocalVarFile.Name()
+		formFiles = append(formFiles, formFile{fileBytes: attachmentLocalVarFileBytes, fileName: attachmentLocalVarFileName, formFileName: attachmentLocalVarFormFileName})
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

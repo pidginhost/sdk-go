@@ -5,6 +5,21 @@ All notable changes to the PidginHost Go SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.22.0
+
+### Added
+
+- `SupportTicketsCreate` and `SupportTicketsReplyCreate` send a file with
+  `.Attachment(file)`, an open `*os.File`. Close the file yourself afterwards.
+- `OperationEnum` has `refund_hold` and `refund_release`, the funds log entries
+  of a card refund.
+
+### Changed
+
+- **Breaking.** Both ticket calls take each field on its own, such as
+  `.Subject(s).Department(id).Message(m)`. They no longer take
+  `TicketCreateRequest` or `TicketReplyRequest`.
+
 ## v0.21.0
 
 ### Added

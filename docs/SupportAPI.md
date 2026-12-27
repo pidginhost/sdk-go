@@ -148,7 +148,7 @@ Name | Type | Description  | Notes
 
 ## SupportTicketsCreate
 
-> TicketDetail SupportTicketsCreate(ctx).TicketCreateRequest(ticketCreateRequest).Execute()
+> TicketDetail SupportTicketsCreate(ctx).Subject(subject).Department(department).Message(message).Priority(priority).ServiceId(serviceId).Attachment(attachment).Execute()
 
 
 
@@ -167,11 +167,16 @@ import (
 )
 
 func main() {
-	ticketCreateRequest := *openapiclient.NewTicketCreateRequest("Subject_example", int32(123), "Message_example") // TicketCreateRequest | 
+	subject := "subject_example" // string | 
+	department := int32(56) // int32 | 
+	message := "message_example" // string | 
+	priority := openapiclient.TicketCreatePriorityEnum("low") // TicketCreatePriorityEnum |  (optional) (default to "low")
+	serviceId := int32(56) // int32 |  (optional)
+	attachment := os.NewFile(1234, "some_file") // *os.File |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SupportAPI.SupportTicketsCreate(context.Background()).TicketCreateRequest(ticketCreateRequest).Execute()
+	resp, r, err := apiClient.SupportAPI.SupportTicketsCreate(context.Background()).Subject(subject).Department(department).Message(message).Priority(priority).ServiceId(serviceId).Attachment(attachment).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SupportAPI.SupportTicketsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -192,7 +197,12 @@ Other parameters are passed through a pointer to a apiSupportTicketsCreateReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ticketCreateRequest** | [**TicketCreateRequest**](TicketCreateRequest.md) |  | 
+ **subject** | **string** |  | 
+ **department** | **int32** |  | 
+ **message** | **string** |  | 
+ **priority** | [**TicketCreatePriorityEnum**](TicketCreatePriorityEnum.md) |  | [default to &quot;low&quot;]
+ **serviceId** | **int32** |  | 
+ **attachment** | ***os.File** |  | 
 
 ### Return type
 
@@ -204,7 +214,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json, multipart/form-data
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -423,7 +433,7 @@ Name | Type | Description  | Notes
 
 ## SupportTicketsReplyCreate
 
-> TicketReplyResponse SupportTicketsReplyCreate(ctx, id).TicketReplyRequest(ticketReplyRequest).Execute()
+> TicketReplyResponse SupportTicketsReplyCreate(ctx, id).Message(message).Attachment(attachment).Execute()
 
 
 
@@ -443,11 +453,12 @@ import (
 
 func main() {
 	id := "id_example" // string | 
-	ticketReplyRequest := *openapiclient.NewTicketReplyRequest("Message_example") // TicketReplyRequest | 
+	message := "message_example" // string | 
+	attachment := os.NewFile(1234, "some_file") // *os.File |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SupportAPI.SupportTicketsReplyCreate(context.Background(), id).TicketReplyRequest(ticketReplyRequest).Execute()
+	resp, r, err := apiClient.SupportAPI.SupportTicketsReplyCreate(context.Background(), id).Message(message).Attachment(attachment).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SupportAPI.SupportTicketsReplyCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -473,7 +484,8 @@ Other parameters are passed through a pointer to a apiSupportTicketsReplyCreateR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **ticketReplyRequest** | [**TicketReplyRequest**](TicketReplyRequest.md) |  | 
+ **message** | **string** |  | 
+ **attachment** | ***os.File** |  | 
 
 ### Return type
 
@@ -485,7 +497,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json, multipart/form-data
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

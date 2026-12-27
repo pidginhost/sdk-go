@@ -16,7 +16,7 @@ import (
 	"fmt"
 )
 
-// OperationEnum * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
+// OperationEnum * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `refund_hold` - Reserved for card refund * `refund_release` - Card refund reservation released * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
 type OperationEnum string
 
 // List of OperationEnum
@@ -24,6 +24,8 @@ const (
 	OPERATIONENUM_ADDED OperationEnum = "added"
 	OPERATIONENUM_USED OperationEnum = "used"
 	OPERATIONENUM_REFUNDED OperationEnum = "refunded"
+	OPERATIONENUM_REFUND_HOLD OperationEnum = "refund_hold"
+	OPERATIONENUM_REFUND_RELEASE OperationEnum = "refund_release"
 	OPERATIONENUM_RECALCULATED OperationEnum = "recalculated"
 	OPERATIONENUM_USED_FOR_APPS OperationEnum = "used_for_apps"
 	OPERATIONENUM_USED_FOR_CLOUD OperationEnum = "used_for_cloud"
@@ -38,6 +40,8 @@ var AllowedOperationEnumEnumValues = []OperationEnum{
 	"added",
 	"used",
 	"refunded",
+	"refund_hold",
+	"refund_release",
 	"recalculated",
 	"used_for_apps",
 	"used_for_cloud",

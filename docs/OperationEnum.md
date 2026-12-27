@@ -9,6 +9,10 @@
 
 * `REFUNDED` (value: `"refunded"`)
 
+* `REFUND_HOLD` (value: `"refund_hold"`)
+
+* `REFUND_RELEASE` (value: `"refund_release"`)
+
 * `RECALCULATED` (value: `"recalculated"`)
 
 * `USED_FOR_APPS` (value: `"used_for_apps"`)
