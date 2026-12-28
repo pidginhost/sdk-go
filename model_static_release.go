@@ -27,6 +27,9 @@ type StaticRelease struct {
 	Size int64 `json:"size"`
 	Note string `json:"note"`
 	Live bool `json:"live"`
+	// Space an earlier version takes by itself. Null when the panel does not report it.
+	StoredBytes NullableInt64 `json:"stored_bytes"`
+	Incomplete bool `json:"incomplete"`
 }
 
 type _StaticRelease StaticRelease
@@ -35,13 +38,15 @@ type _StaticRelease StaticRelease
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStaticRelease(id string, createdAt string, size int64, note string, live bool) *StaticRelease {
+func NewStaticRelease(id string, createdAt string, size int64, note string, live bool, storedBytes NullableInt64, incomplete bool) *StaticRelease {
 	this := StaticRelease{}
 	this.Id = id
 	this.CreatedAt = createdAt
 	this.Size = size
 	this.Note = note
 	this.Live = live
+	this.StoredBytes = storedBytes
+	this.Incomplete = incomplete
 	return &this
 }
 
@@ -173,6 +178,56 @@ func (o *StaticRelease) SetLive(v bool) {
 	o.Live = v
 }
 
+// GetStoredBytes returns the StoredBytes field value
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *StaticRelease) GetStoredBytes() int64 {
+	if o == nil || o.StoredBytes.Get() == nil {
+		var ret int64
+		return ret
+	}
+
+	return *o.StoredBytes.Get()
+}
+
+// GetStoredBytesOk returns a tuple with the StoredBytes field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StaticRelease) GetStoredBytesOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StoredBytes.Get(), o.StoredBytes.IsSet()
+}
+
+// SetStoredBytes sets field value
+func (o *StaticRelease) SetStoredBytes(v int64) {
+	o.StoredBytes.Set(&v)
+}
+
+// GetIncomplete returns the Incomplete field value
+func (o *StaticRelease) GetIncomplete() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Incomplete
+}
+
+// GetIncompleteOk returns a tuple with the Incomplete field value
+// and a boolean to check if the value has been set.
+func (o *StaticRelease) GetIncompleteOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Incomplete, true
+}
+
+// SetIncomplete sets field value
+func (o *StaticRelease) SetIncomplete(v bool) {
+	o.Incomplete = v
+}
+
 func (o StaticRelease) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -188,6 +243,8 @@ func (o StaticRelease) ToMap() (map[string]interface{}, error) {
 	toSerialize["size"] = o.Size
 	toSerialize["note"] = o.Note
 	toSerialize["live"] = o.Live
+	toSerialize["stored_bytes"] = o.StoredBytes.Get()
+	toSerialize["incomplete"] = o.Incomplete
 	return toSerialize, nil
 }
 
@@ -201,6 +258,8 @@ func (o *StaticRelease) UnmarshalJSON(data []byte) (err error) {
 		"size",
 		"note",
 		"live",
+		"stored_bytes",
+		"incomplete",
 	}
 
 	allProperties := make(map[string]interface{})

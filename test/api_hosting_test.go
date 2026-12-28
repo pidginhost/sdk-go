@@ -62,6 +62,34 @@ func Test_pidginhostsdk_HostingAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test HostingAPIService HostingHostingRevisionsRetrieve", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingRevisionsRetrieve(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HostingAPIService HostingHostingRevisionsUpdate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id int32
+
+		resp, httpRes, err := apiClient.HostingAPI.HostingHostingRevisionsUpdate(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test HostingAPIService HostingHostingSitesCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

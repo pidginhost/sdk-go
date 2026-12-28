@@ -9,12 +9,14 @@ Name | Type | Description | Notes
 **Size** | **int64** |  | 
 **Note** | **string** |  | 
 **Live** | **bool** |  | 
+**StoredBytes** | **NullableInt64** | Space an earlier version takes by itself. Null when the panel does not report it. | 
+**Incomplete** | **bool** |  | 
 
 ## Methods
 
 ### NewStaticRelease
 
-`func NewStaticRelease(id string, createdAt string, size int64, note string, live bool, ) *StaticRelease`
+`func NewStaticRelease(id string, createdAt string, size int64, note string, live bool, storedBytes NullableInt64, incomplete bool, ) *StaticRelease`
 
 NewStaticRelease instantiates a new StaticRelease object
 This constructor will assign default values to properties that have it defined,
@@ -127,6 +129,56 @@ and a boolean to check if the value has been set.
 `func (o *StaticRelease) SetLive(v bool)`
 
 SetLive sets Live field to given value.
+
+
+### GetStoredBytes
+
+`func (o *StaticRelease) GetStoredBytes() int64`
+
+GetStoredBytes returns the StoredBytes field if non-nil, zero value otherwise.
+
+### GetStoredBytesOk
+
+`func (o *StaticRelease) GetStoredBytesOk() (*int64, bool)`
+
+GetStoredBytesOk returns a tuple with the StoredBytes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStoredBytes
+
+`func (o *StaticRelease) SetStoredBytes(v int64)`
+
+SetStoredBytes sets StoredBytes field to given value.
+
+
+### SetStoredBytesNil
+
+`func (o *StaticRelease) SetStoredBytesNil(b bool)`
+
+ SetStoredBytesNil sets the value for StoredBytes to be an explicit nil
+
+### UnsetStoredBytes
+`func (o *StaticRelease) UnsetStoredBytes()`
+
+UnsetStoredBytes ensures that no value is present for StoredBytes, not even an explicit nil
+### GetIncomplete
+
+`func (o *StaticRelease) GetIncomplete() bool`
+
+GetIncomplete returns the Incomplete field if non-nil, zero value otherwise.
+
+### GetIncompleteOk
+
+`func (o *StaticRelease) GetIncompleteOk() (*bool, bool)`
+
+GetIncompleteOk returns a tuple with the Incomplete field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIncomplete
+
+`func (o *StaticRelease) SetIncomplete(v bool)`
+
+SetIncomplete sets Incomplete field to given value.
 
 
 

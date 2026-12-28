@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**HostingHostingChangePasswordCreate**](HostingAPI.md#HostingHostingChangePasswordCreate) | **Post** /api/hosting/hosting/{id}/change-password/ | 
 [**HostingHostingList**](HostingAPI.md#HostingHostingList) | **Get** /api/hosting/hosting/ | 
 [**HostingHostingRetrieve**](HostingAPI.md#HostingHostingRetrieve) | **Get** /api/hosting/hosting/{id}/ | 
+[**HostingHostingRevisionsRetrieve**](HostingAPI.md#HostingHostingRevisionsRetrieve) | **Get** /api/hosting/hosting/{id}/revisions/ | 
+[**HostingHostingRevisionsUpdate**](HostingAPI.md#HostingHostingRevisionsUpdate) | **Put** /api/hosting/hosting/{id}/revisions/ | 
 [**HostingHostingSitesCreate**](HostingAPI.md#HostingHostingSitesCreate) | **Post** /api/hosting/hosting/{id}/sites/ | 
 [**HostingHostingSitesDeploysCreate**](HostingAPI.md#HostingHostingSitesDeploysCreate) | **Post** /api/hosting/hosting/{id}/sites/{domain}/deploys/ | 
 [**HostingHostingSitesDeploysRetrieve**](HostingAPI.md#HostingHostingSitesDeploysRetrieve) | **Get** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ | 
@@ -233,6 +235,148 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## HostingHostingRevisionsRetrieve
+
+> StaticRevisions HostingHostingRevisionsRetrieve(ctx, id).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pidginhost/sdk-go"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HostingAPI.HostingHostingRevisionsRetrieve(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HostingAPI.HostingHostingRevisionsRetrieve``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HostingHostingRevisionsRetrieve`: StaticRevisions
+	fmt.Fprintf(os.Stdout, "Response from `HostingAPI.HostingHostingRevisionsRetrieve`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHostingHostingRevisionsRetrieveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## HostingHostingRevisionsUpdate
+
+> StaticRevisions HostingHostingRevisionsUpdate(ctx, id).ChangeStaticRevisionsRequest(changeStaticRevisionsRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pidginhost/sdk-go"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+	changeStaticRevisionsRequest := *openapiclient.NewChangeStaticRevisionsRequest(false) // ChangeStaticRevisionsRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HostingAPI.HostingHostingRevisionsUpdate(context.Background(), id).ChangeStaticRevisionsRequest(changeStaticRevisionsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HostingAPI.HostingHostingRevisionsUpdate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HostingHostingRevisionsUpdate`: StaticRevisions
+	fmt.Fprintf(os.Stdout, "Response from `HostingAPI.HostingHostingRevisionsUpdate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHostingHostingRevisionsUpdateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **changeStaticRevisionsRequest** | [**ChangeStaticRevisionsRequest**](ChangeStaticRevisionsRequest.md) |  | 
+
+### Return type
+
+[**StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1052,7 +1196,7 @@ Name | Type | Description  | Notes
 
 ## HostingHostingSitesReleasesActivateCreate
 
-> HostingHostingSitesReleasesActivateCreate(ctx, domain, id, releaseId).Execute()
+> HostingHostingSitesReleasesActivateCreate(ctx, domain, id, releaseId).ActivateStaticReleaseRequest(activateStaticReleaseRequest).Execute()
 
 
 
@@ -1074,10 +1218,11 @@ func main() {
 	domain := "domain_example" // string | 
 	id := int32(56) // int32 | 
 	releaseId := "releaseId_example" // string | 
+	activateStaticReleaseRequest := *openapiclient.NewActivateStaticReleaseRequest() // ActivateStaticReleaseRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.HostingAPI.HostingHostingSitesReleasesActivateCreate(context.Background(), domain, id, releaseId).Execute()
+	r, err := apiClient.HostingAPI.HostingHostingSitesReleasesActivateCreate(context.Background(), domain, id, releaseId).ActivateStaticReleaseRequest(activateStaticReleaseRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HostingAPI.HostingHostingSitesReleasesActivateCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1105,6 +1250,7 @@ Name | Type | Description  | Notes
 
 
 
+ **activateStaticReleaseRequest** | [**ActivateStaticReleaseRequest**](ActivateStaticReleaseRequest.md) |  | 
 
 ### Return type
 
@@ -1116,7 +1262,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -426,6 +426,318 @@ func (a *HostingAPIService) HostingHostingRetrieveExecute(r ApiHostingHostingRet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiHostingHostingRevisionsRetrieveRequest struct {
+	ctx context.Context
+	ApiService *HostingAPIService
+	id int32
+}
+
+func (r ApiHostingHostingRevisionsRetrieveRequest) Execute() (*StaticRevisions, *http.Response, error) {
+	return r.ApiService.HostingHostingRevisionsRetrieveExecute(r)
+}
+
+/*
+HostingHostingRevisionsRetrieve Method for HostingHostingRevisionsRetrieve
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+intersection with the route's existing permission classes (spec §6).
+
+Detail routes (``self.detail``) defer the role/scope check to
+``has_object_permission`` so the account-scoped ``get_object`` answers 404
+for foreign IDs before any role denial; every other route enforces in
+``has_permission``. A detail action that never calls ``get_object`` would
+skip enforcement — the route probes pin the denial for each route.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiHostingHostingRevisionsRetrieveRequest
+*/
+func (a *HostingAPIService) HostingHostingRevisionsRetrieve(ctx context.Context, id int32) ApiHostingHostingRevisionsRetrieveRequest {
+	return ApiHostingHostingRevisionsRetrieveRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return StaticRevisions
+func (a *HostingAPIService) HostingHostingRevisionsRetrieveExecute(r ApiHostingHostingRevisionsRetrieveRequest) (*StaticRevisions, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StaticRevisions
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HostingAPIService.HostingHostingRevisionsRetrieve")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/hosting/hosting/{id}/revisions/"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["tokenAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v StaticAPIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v StaticAPIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiHostingHostingRevisionsUpdateRequest struct {
+	ctx context.Context
+	ApiService *HostingAPIService
+	id int32
+	changeStaticRevisionsRequest *ChangeStaticRevisionsRequest
+}
+
+func (r ApiHostingHostingRevisionsUpdateRequest) ChangeStaticRevisionsRequest(changeStaticRevisionsRequest ChangeStaticRevisionsRequest) ApiHostingHostingRevisionsUpdateRequest {
+	r.changeStaticRevisionsRequest = &changeStaticRevisionsRequest
+	return r
+}
+
+func (r ApiHostingHostingRevisionsUpdateRequest) Execute() (*StaticRevisions, *http.Response, error) {
+	return r.ApiService.HostingHostingRevisionsUpdateExecute(r)
+}
+
+/*
+HostingHostingRevisionsUpdate Method for HostingHostingRevisionsUpdate
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
+intersection with the route's existing permission classes (spec §6).
+
+Detail routes (``self.detail``) defer the role/scope check to
+``has_object_permission`` so the account-scoped ``get_object`` answers 404
+for foreign IDs before any role denial; every other route enforces in
+``has_permission``. A detail action that never calls ``get_object`` would
+skip enforcement — the route probes pin the denial for each route.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id
+ @return ApiHostingHostingRevisionsUpdateRequest
+*/
+func (a *HostingAPIService) HostingHostingRevisionsUpdate(ctx context.Context, id int32) ApiHostingHostingRevisionsUpdateRequest {
+	return ApiHostingHostingRevisionsUpdateRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return StaticRevisions
+func (a *HostingAPIService) HostingHostingRevisionsUpdateExecute(r ApiHostingHostingRevisionsUpdateRequest) (*StaticRevisions, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StaticRevisions
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HostingAPIService.HostingHostingRevisionsUpdate")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/hosting/hosting/{id}/revisions/"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.changeStaticRevisionsRequest == nil {
+		return localVarReturnValue, nil, reportError("changeStaticRevisionsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.changeStaticRevisionsRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["tokenAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v StaticAPIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v StaticAPIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v StaticBadRequest
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiHostingHostingSitesCreateRequest struct {
 	ctx context.Context
 	ApiService *HostingAPIService
@@ -2094,6 +2406,12 @@ type ApiHostingHostingSitesReleasesActivateCreateRequest struct {
 	domain string
 	id int32
 	releaseId string
+	activateStaticReleaseRequest *ActivateStaticReleaseRequest
+}
+
+func (r ApiHostingHostingSitesReleasesActivateCreateRequest) ActivateStaticReleaseRequest(activateStaticReleaseRequest ActivateStaticReleaseRequest) ApiHostingHostingSitesReleasesActivateCreateRequest {
+	r.activateStaticReleaseRequest = &activateStaticReleaseRequest
+	return r
 }
 
 func (r ApiHostingHostingSitesReleasesActivateCreateRequest) Execute() (*http.Response, error) {
@@ -2151,7 +2469,7 @@ func (a *HostingAPIService) HostingHostingSitesReleasesActivateCreateExecute(r A
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2167,6 +2485,8 @@ func (a *HostingAPIService) HostingHostingSitesReleasesActivateCreateExecute(r A
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.activateStaticReleaseRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2216,6 +2536,17 @@ func (a *HostingAPIService) HostingHostingSitesReleasesActivateCreateExecute(r A
 		}
 		if localVarHTTPResponse.StatusCode == 503 {
 			var v StaticAPIError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v StaticBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
