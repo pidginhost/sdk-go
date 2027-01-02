@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **ContentType** | **string** |  | 
-**Data** | **string** |  | 
+**Data** | **string** | The file, encoded in base64. | 
 
 ## Methods
 

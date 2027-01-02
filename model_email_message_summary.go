@@ -23,7 +23,10 @@ var _ MappedNullable = &EmailMessageSummary{}
 // EmailMessageSummary struct for EmailMessageSummary
 type EmailMessageSummary struct {
 	MessageId string `json:"message_id"`
-	Status string `json:"status"`
+	Recipient string `json:"recipient"`
+	Status EmailMessageStatusEnum `json:"status"`
+	// Why the message is delayed or was not delivered. Empty otherwise.
+	Reason string `json:"reason"`
 	LastEventAt string `json:"last_event_at"`
 }
 
@@ -33,10 +36,12 @@ type _EmailMessageSummary EmailMessageSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEmailMessageSummary(messageId string, status string, lastEventAt string) *EmailMessageSummary {
+func NewEmailMessageSummary(messageId string, recipient string, status EmailMessageStatusEnum, reason string, lastEventAt string) *EmailMessageSummary {
 	this := EmailMessageSummary{}
 	this.MessageId = messageId
+	this.Recipient = recipient
 	this.Status = status
+	this.Reason = reason
 	this.LastEventAt = lastEventAt
 	return &this
 }
@@ -73,10 +78,34 @@ func (o *EmailMessageSummary) SetMessageId(v string) {
 	o.MessageId = v
 }
 
-// GetStatus returns the Status field value
-func (o *EmailMessageSummary) GetStatus() string {
+// GetRecipient returns the Recipient field value
+func (o *EmailMessageSummary) GetRecipient() string {
 	if o == nil {
 		var ret string
+		return ret
+	}
+
+	return o.Recipient
+}
+
+// GetRecipientOk returns a tuple with the Recipient field value
+// and a boolean to check if the value has been set.
+func (o *EmailMessageSummary) GetRecipientOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Recipient, true
+}
+
+// SetRecipient sets field value
+func (o *EmailMessageSummary) SetRecipient(v string) {
+	o.Recipient = v
+}
+
+// GetStatus returns the Status field value
+func (o *EmailMessageSummary) GetStatus() EmailMessageStatusEnum {
+	if o == nil {
+		var ret EmailMessageStatusEnum
 		return ret
 	}
 
@@ -85,7 +114,7 @@ func (o *EmailMessageSummary) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *EmailMessageSummary) GetStatusOk() (*string, bool) {
+func (o *EmailMessageSummary) GetStatusOk() (*EmailMessageStatusEnum, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -93,8 +122,32 @@ func (o *EmailMessageSummary) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *EmailMessageSummary) SetStatus(v string) {
+func (o *EmailMessageSummary) SetStatus(v EmailMessageStatusEnum) {
 	o.Status = v
+}
+
+// GetReason returns the Reason field value
+func (o *EmailMessageSummary) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *EmailMessageSummary) GetReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *EmailMessageSummary) SetReason(v string) {
+	o.Reason = v
 }
 
 // GetLastEventAt returns the LastEventAt field value
@@ -132,7 +185,9 @@ func (o EmailMessageSummary) MarshalJSON() ([]byte, error) {
 func (o EmailMessageSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["message_id"] = o.MessageId
+	toSerialize["recipient"] = o.Recipient
 	toSerialize["status"] = o.Status
+	toSerialize["reason"] = o.Reason
 	toSerialize["last_event_at"] = o.LastEventAt
 	return toSerialize, nil
 }
@@ -143,7 +198,9 @@ func (o *EmailMessageSummary) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"message_id",
+		"recipient",
 		"status",
+		"reason",
 		"last_event_at",
 	}
 

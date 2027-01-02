@@ -9,17 +9,13 @@ Method | HTTP request | Description
 [**EmailApiCredentialsList**](EmailAPI.md#EmailApiCredentialsList) | **Get** /api/email/api_credentials/ | 
 [**EmailApiCredentialsRetrieve**](EmailAPI.md#EmailApiCredentialsRetrieve) | **Get** /api/email/api_credentials/{id}/ | 
 [**EmailDomainsCreate**](EmailAPI.md#EmailDomainsCreate) | **Post** /api/email/domains/ | 
-[**EmailDomainsInboundRoutesCreate**](EmailAPI.md#EmailDomainsInboundRoutesCreate) | **Post** /api/email/domains/{domain_pk}/inbound_routes/ | 
+[**EmailDomainsDestroy**](EmailAPI.md#EmailDomainsDestroy) | **Delete** /api/email/domains/{id}/ | 
 [**EmailDomainsInboundRoutesList**](EmailAPI.md#EmailDomainsInboundRoutesList) | **Get** /api/email/domains/{domain_pk}/inbound_routes/ | 
 [**EmailDomainsList**](EmailAPI.md#EmailDomainsList) | **Get** /api/email/domains/ | 
 [**EmailDomainsRetrieve**](EmailAPI.md#EmailDomainsRetrieve) | **Get** /api/email/domains/{id}/ | 
 [**EmailDomainsRotateDkimCreate**](EmailAPI.md#EmailDomainsRotateDkimCreate) | **Post** /api/email/domains/{id}/rotate_dkim/ | 
-[**EmailDomainsToggleInboundCreate**](EmailAPI.md#EmailDomainsToggleInboundCreate) | **Post** /api/email/domains/{id}/toggle_inbound/ | 
 [**EmailDomainsVerifyCreate**](EmailAPI.md#EmailDomainsVerifyCreate) | **Post** /api/email/domains/{id}/verify/ | 
-[**EmailInboundRoutesCreate**](EmailAPI.md#EmailInboundRoutesCreate) | **Post** /api/email/inbound_routes/ | 
-[**EmailInboundRoutesDestroy**](EmailAPI.md#EmailInboundRoutesDestroy) | **Delete** /api/email/inbound_routes/{id}/ | 
 [**EmailInboundRoutesList**](EmailAPI.md#EmailInboundRoutesList) | **Get** /api/email/inbound_routes/ | 
-[**EmailInboundRoutesPartialUpdate**](EmailAPI.md#EmailInboundRoutesPartialUpdate) | **Patch** /api/email/inbound_routes/{id}/ | 
 [**EmailInboundRoutesRetrieve**](EmailAPI.md#EmailInboundRoutesRetrieve) | **Get** /api/email/inbound_routes/{id}/ | 
 [**EmailMessagesRetrieve**](EmailAPI.md#EmailMessagesRetrieve) | **Get** /api/email/messages/{message_id}/ | 
 [**EmailSandboxAddressesCreate**](EmailAPI.md#EmailSandboxAddressesCreate) | **Post** /api/email/sandbox_addresses/ | 
@@ -32,8 +28,6 @@ Method | HTTP request | Description
 [**EmailServicesCancelCreate**](EmailAPI.md#EmailServicesCancelCreate) | **Post** /api/email/services/{id}/cancel/ | 
 [**EmailServicesChangeTierPartialUpdate**](EmailAPI.md#EmailServicesChangeTierPartialUpdate) | **Patch** /api/email/services/{id}/change_tier/ | 
 [**EmailServicesCreate**](EmailAPI.md#EmailServicesCreate) | **Post** /api/email/services/ | 
-[**EmailServicesDedicatedIpCreate**](EmailAPI.md#EmailServicesDedicatedIpCreate) | **Post** /api/email/services/{id}/dedicated_ip/ | 
-[**EmailServicesDedicatedIpDestroy**](EmailAPI.md#EmailServicesDedicatedIpDestroy) | **Delete** /api/email/services/{id}/dedicated_ip/ | 
 [**EmailServicesDomainsCreate**](EmailAPI.md#EmailServicesDomainsCreate) | **Post** /api/email/services/{service_pk}/domains/ | 
 [**EmailServicesDomainsList**](EmailAPI.md#EmailServicesDomainsList) | **Get** /api/email/services/{service_pk}/domains/ | 
 [**EmailServicesList**](EmailAPI.md#EmailServicesList) | **Get** /api/email/services/ | 
@@ -394,9 +388,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EmailDomainsInboundRoutesCreate
+## EmailDomainsDestroy
 
-> InboundRouteWriteResponse EmailDomainsInboundRoutesCreate(ctx, domainPk).InboundRouteCreateRequest(inboundRouteCreateRequest).Execute()
+> EmailDomainsDestroy(ctx, id).Execute()
 
 
 
@@ -415,18 +409,15 @@ import (
 )
 
 func main() {
-	domainPk := int32(56) // int32 | 
-	inboundRouteCreateRequest := *openapiclient.NewInboundRouteCreateRequest("Pattern_example", openapiclient.ModeEnum("webhook")) // InboundRouteCreateRequest | 
+	id := int32(56) // int32 | A unique integer value identifying this sending domain.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailDomainsInboundRoutesCreate(context.Background(), domainPk).InboundRouteCreateRequest(inboundRouteCreateRequest).Execute()
+	r, err := apiClient.EmailAPI.EmailDomainsDestroy(context.Background(), id).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailDomainsInboundRoutesCreate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailDomainsDestroy``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EmailDomainsInboundRoutesCreate`: InboundRouteWriteResponse
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailDomainsInboundRoutesCreate`: %v\n", resp)
 }
 ```
 
@@ -436,21 +427,20 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**domainPk** | **int32** |  | 
+**id** | **int32** | A unique integer value identifying this sending domain. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiEmailDomainsInboundRoutesCreateRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiEmailDomainsDestroyRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **inboundRouteCreateRequest** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md) |  | 
 
 ### Return type
 
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
+ (empty response body)
 
 ### Authorization
 
@@ -458,8 +448,8 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
-- **Accept**: application/json
+- **Content-Type**: Not defined
+- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -744,78 +734,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EmailDomainsToggleInboundCreate
-
-> SendingDomain EmailDomainsToggleInboundCreate(ctx, id).ToggleInboundRequest(toggleInboundRequest).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	id := int32(56) // int32 | A unique integer value identifying this sending domain.
-	toggleInboundRequest := *openapiclient.NewToggleInboundRequest() // ToggleInboundRequest |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailDomainsToggleInboundCreate(context.Background(), id).ToggleInboundRequest(toggleInboundRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailDomainsToggleInboundCreate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailDomainsToggleInboundCreate`: SendingDomain
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailDomainsToggleInboundCreate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this sending domain. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailDomainsToggleInboundCreateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **toggleInboundRequest** | [**ToggleInboundRequest**](ToggleInboundRequest.md) |  | 
-
-### Return type
-
-[**SendingDomain**](SendingDomain.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## EmailDomainsVerifyCreate
 
 > SendingDomain EmailDomainsVerifyCreate(ctx, id).Execute()
@@ -886,140 +804,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EmailInboundRoutesCreate
-
-> InboundRouteWriteResponse EmailInboundRoutesCreate(ctx).InboundRouteCreateRequest(inboundRouteCreateRequest).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	inboundRouteCreateRequest := *openapiclient.NewInboundRouteCreateRequest("Pattern_example", openapiclient.ModeEnum("webhook")) // InboundRouteCreateRequest | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailInboundRoutesCreate(context.Background()).InboundRouteCreateRequest(inboundRouteCreateRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailInboundRoutesCreate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailInboundRoutesCreate`: InboundRouteWriteResponse
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailInboundRoutesCreate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailInboundRoutesCreateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **inboundRouteCreateRequest** | [**InboundRouteCreateRequest**](InboundRouteCreateRequest.md) |  | 
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## EmailInboundRoutesDestroy
-
-> EmailInboundRoutesDestroy(ctx, id).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	id := int32(56) // int32 | A unique integer value identifying this inbound route.
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.EmailAPI.EmailInboundRoutesDestroy(context.Background(), id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailInboundRoutesDestroy``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this inbound route. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailInboundRoutesDestroyRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: Not defined
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## EmailInboundRoutesList
 
 > PaginatedInboundRouteList EmailInboundRoutesList(ctx).Page(page).Execute()
@@ -1079,78 +863,6 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## EmailInboundRoutesPartialUpdate
-
-> InboundRouteWriteResponse EmailInboundRoutesPartialUpdate(ctx, id).PatchedInboundRouteCreateRequest(patchedInboundRouteCreateRequest).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	id := int32(56) // int32 | A unique integer value identifying this inbound route.
-	patchedInboundRouteCreateRequest := *openapiclient.NewPatchedInboundRouteCreateRequest() // PatchedInboundRouteCreateRequest |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailInboundRoutesPartialUpdate(context.Background(), id).PatchedInboundRouteCreateRequest(patchedInboundRouteCreateRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailInboundRoutesPartialUpdate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailInboundRoutesPartialUpdate`: InboundRouteWriteResponse
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailInboundRoutesPartialUpdate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this inbound route. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailInboundRoutesPartialUpdateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **patchedInboundRouteCreateRequest** | [**PatchedInboundRouteCreateRequest**](PatchedInboundRouteCreateRequest.md) |  | 
-
-### Return type
-
-[**InboundRouteWriteResponse**](InboundRouteWriteResponse.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1230,7 +942,7 @@ Name | Type | Description  | Notes
 
 ## EmailMessagesRetrieve
 
-> map[string]interface{} EmailMessagesRetrieve(ctx, messageId).Execute()
+> EmailMessageDetail EmailMessagesRetrieve(ctx, messageId).Execute()
 
 
 
@@ -1258,7 +970,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailMessagesRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EmailMessagesRetrieve`: map[string]interface{}
+	// response from `EmailMessagesRetrieve`: EmailMessageDetail
 	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailMessagesRetrieve`: %v\n", resp)
 }
 ```
@@ -1282,7 +994,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+[**EmailMessageDetail**](EmailMessageDetail.md)
 
 ### Authorization
 
@@ -1984,146 +1696,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## EmailServicesDedicatedIpCreate
-
-> EmailService EmailServicesDedicatedIpCreate(ctx, id).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	id := int32(56) // int32 | A unique integer value identifying this email service.
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailServicesDedicatedIpCreate(context.Background(), id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailServicesDedicatedIpCreate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailServicesDedicatedIpCreate`: EmailService
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailServicesDedicatedIpCreate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this email service. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailServicesDedicatedIpCreateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## EmailServicesDedicatedIpDestroy
-
-> EmailService EmailServicesDedicatedIpDestroy(ctx, id).Execute()
-
-
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/pidginhost/sdk-go"
-)
-
-func main() {
-	id := int32(56) // int32 | A unique integer value identifying this email service.
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailServicesDedicatedIpDestroy(context.Background(), id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailServicesDedicatedIpDestroy``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `EmailServicesDedicatedIpDestroy`: EmailService
-	fmt.Fprintf(os.Stdout, "Response from `EmailAPI.EmailServicesDedicatedIpDestroy`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this email service. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiEmailServicesDedicatedIpDestroyRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**EmailService**](EmailService.md)
-
-### Authorization
-
-[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## EmailServicesDomainsCreate
 
 > SendingDomain EmailServicesDomainsCreate(ctx, servicePk).DomainAddRequest(domainAddRequest).Execute()
@@ -2336,7 +1908,7 @@ Name | Type | Description  | Notes
 
 ## EmailServicesMessagesRetrieve
 
-> EmailMessageList EmailServicesMessagesRetrieve(ctx, servicePk).Page(page).PerPage(perPage).Execute()
+> EmailMessageList EmailServicesMessagesRetrieve(ctx, servicePk).Page(page).PerPage(perPage).Recipient(recipient).Execute()
 
 
 
@@ -2358,10 +1930,11 @@ func main() {
 	servicePk := int32(56) // int32 | 
 	page := int32(56) // int32 | Page number, starting at 1. (optional)
 	perPage := int32(56) // int32 | Page size, capped at 200; defaults to 50. (optional)
+	recipient := "recipient_example" // string | Show only recipients whose address contains this text. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EmailAPI.EmailServicesMessagesRetrieve(context.Background(), servicePk).Page(page).PerPage(perPage).Execute()
+	resp, r, err := apiClient.EmailAPI.EmailServicesMessagesRetrieve(context.Background(), servicePk).Page(page).PerPage(perPage).Recipient(recipient).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EmailAPI.EmailServicesMessagesRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2389,6 +1962,7 @@ Name | Type | Description  | Notes
 
  **page** | **int32** | Page number, starting at 1. | 
  **perPage** | **int32** | Page size, capped at 200; defaults to 50. | 
+ **recipient** | **string** | Show only recipients whose address contains this text. | 
 
 ### Return type
 

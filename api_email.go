@@ -640,24 +640,18 @@ func (a *EmailAPIService) EmailDomainsCreateExecute(r ApiEmailDomainsCreateReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiEmailDomainsInboundRoutesCreateRequest struct {
+type ApiEmailDomainsDestroyRequest struct {
 	ctx context.Context
 	ApiService *EmailAPIService
-	domainPk int32
-	inboundRouteCreateRequest *InboundRouteCreateRequest
+	id int32
 }
 
-func (r ApiEmailDomainsInboundRoutesCreateRequest) InboundRouteCreateRequest(inboundRouteCreateRequest InboundRouteCreateRequest) ApiEmailDomainsInboundRoutesCreateRequest {
-	r.inboundRouteCreateRequest = &inboundRouteCreateRequest
-	return r
-}
-
-func (r ApiEmailDomainsInboundRoutesCreateRequest) Execute() (*InboundRouteWriteResponse, *http.Response, error) {
-	return r.ApiService.EmailDomainsInboundRoutesCreateExecute(r)
+func (r ApiEmailDomainsDestroyRequest) Execute() (*http.Response, error) {
+	return r.ApiService.EmailDomainsDestroyExecute(r)
 }
 
 /*
-EmailDomainsInboundRoutesCreate Method for EmailDomainsInboundRoutesCreate
+EmailDomainsDestroy Method for EmailDomainsDestroy
 
 Intersect the beta gate and IAM with the configured API permissions.
 
@@ -667,44 +661,39 @@ Per-action permission overrides (the staff-only restore action) remain in
 the same intersection.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param domainPk
- @return ApiEmailDomainsInboundRoutesCreateRequest
+ @param id A unique integer value identifying this sending domain.
+ @return ApiEmailDomainsDestroyRequest
 */
-func (a *EmailAPIService) EmailDomainsInboundRoutesCreate(ctx context.Context, domainPk int32) ApiEmailDomainsInboundRoutesCreateRequest {
-	return ApiEmailDomainsInboundRoutesCreateRequest{
+func (a *EmailAPIService) EmailDomainsDestroy(ctx context.Context, id int32) ApiEmailDomainsDestroyRequest {
+	return ApiEmailDomainsDestroyRequest{
 		ApiService: a,
 		ctx: ctx,
-		domainPk: domainPk,
+		id: id,
 	}
 }
 
 // Execute executes the request
-//  @return InboundRouteWriteResponse
-func (a *EmailAPIService) EmailDomainsInboundRoutesCreateExecute(r ApiEmailDomainsInboundRoutesCreateRequest) (*InboundRouteWriteResponse, *http.Response, error) {
+func (a *EmailAPIService) EmailDomainsDestroyExecute(r ApiEmailDomainsDestroyRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *InboundRouteWriteResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailDomainsInboundRoutesCreate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailDomainsDestroy")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/email/domains/{domain_pk}/inbound_routes/"
-	localVarPath = strings.Replace(localVarPath, "{"+"domain_pk"+"}", url.PathEscape(parameterValueToString(r.domainPk, "domainPk")), -1)
+	localVarPath := localBasePath + "/api/email/domains/{id}/"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.inboundRouteCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("inboundRouteCreateRequest is required and must be specified")
-	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -713,15 +702,13 @@ func (a *EmailAPIService) EmailDomainsInboundRoutesCreateExecute(r ApiEmailDomai
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
+	localVarHTTPHeaderAccepts := []string{}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.inboundRouteCreateRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -738,19 +725,19 @@ func (a *EmailAPIService) EmailDomainsInboundRoutesCreateExecute(r ApiEmailDomai
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -758,19 +745,10 @@ func (a *EmailAPIService) EmailDomainsInboundRoutesCreateExecute(r ApiEmailDomai
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiEmailDomainsInboundRoutesListRequest struct {
@@ -793,12 +771,7 @@ func (r ApiEmailDomainsInboundRoutesListRequest) Execute() (*PaginatedInboundRou
 /*
 EmailDomainsInboundRoutesList Method for EmailDomainsInboundRoutesList
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param domainPk
@@ -1168,12 +1141,10 @@ func (r ApiEmailDomainsRotateDkimCreateRequest) Execute() (*SendingDomain, *http
 /*
 EmailDomainsRotateDkimCreate Method for EmailDomainsRotateDkimCreate
 
-Intersect the beta gate and IAM with the configured API permissions.
+Create a new DKIM key. The old one signs mail until the new DNS record is verified.
 
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify.
+Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id A unique integer value identifying this sending domain.
@@ -1226,136 +1197,6 @@ func (a *EmailAPIService) EmailDomainsRotateDkimCreateExecute(r ApiEmailDomainsR
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiEmailDomainsToggleInboundCreateRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	id int32
-	toggleInboundRequest *ToggleInboundRequest
-}
-
-func (r ApiEmailDomainsToggleInboundCreateRequest) ToggleInboundRequest(toggleInboundRequest ToggleInboundRequest) ApiEmailDomainsToggleInboundCreateRequest {
-	r.toggleInboundRequest = &toggleInboundRequest
-	return r
-}
-
-func (r ApiEmailDomainsToggleInboundCreateRequest) Execute() (*SendingDomain, *http.Response, error) {
-	return r.ApiService.EmailDomainsToggleInboundCreateExecute(r)
-}
-
-/*
-EmailDomainsToggleInboundCreate Method for EmailDomainsToggleInboundCreate
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id A unique integer value identifying this sending domain.
- @return ApiEmailDomainsToggleInboundCreateRequest
-*/
-func (a *EmailAPIService) EmailDomainsToggleInboundCreate(ctx context.Context, id int32) ApiEmailDomainsToggleInboundCreateRequest {
-	return ApiEmailDomainsToggleInboundCreateRequest{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return SendingDomain
-func (a *EmailAPIService) EmailDomainsToggleInboundCreateExecute(r ApiEmailDomainsToggleInboundCreateRequest) (*SendingDomain, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SendingDomain
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailDomainsToggleInboundCreate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/domains/{id}/toggle_inbound/"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.toggleInboundRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1529,246 +1370,6 @@ func (a *EmailAPIService) EmailDomainsVerifyCreateExecute(r ApiEmailDomainsVerif
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiEmailInboundRoutesCreateRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	inboundRouteCreateRequest *InboundRouteCreateRequest
-}
-
-func (r ApiEmailInboundRoutesCreateRequest) InboundRouteCreateRequest(inboundRouteCreateRequest InboundRouteCreateRequest) ApiEmailInboundRoutesCreateRequest {
-	r.inboundRouteCreateRequest = &inboundRouteCreateRequest
-	return r
-}
-
-func (r ApiEmailInboundRoutesCreateRequest) Execute() (*InboundRouteWriteResponse, *http.Response, error) {
-	return r.ApiService.EmailInboundRoutesCreateExecute(r)
-}
-
-/*
-EmailInboundRoutesCreate Method for EmailInboundRoutesCreate
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiEmailInboundRoutesCreateRequest
-*/
-func (a *EmailAPIService) EmailInboundRoutesCreate(ctx context.Context) ApiEmailInboundRoutesCreateRequest {
-	return ApiEmailInboundRoutesCreateRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-//  @return InboundRouteWriteResponse
-func (a *EmailAPIService) EmailInboundRoutesCreateExecute(r ApiEmailInboundRoutesCreateRequest) (*InboundRouteWriteResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *InboundRouteWriteResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailInboundRoutesCreate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/inbound_routes/"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.inboundRouteCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("inboundRouteCreateRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.inboundRouteCreateRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiEmailInboundRoutesDestroyRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	id int32
-}
-
-func (r ApiEmailInboundRoutesDestroyRequest) Execute() (*http.Response, error) {
-	return r.ApiService.EmailInboundRoutesDestroyExecute(r)
-}
-
-/*
-EmailInboundRoutesDestroy Method for EmailInboundRoutesDestroy
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id A unique integer value identifying this inbound route.
- @return ApiEmailInboundRoutesDestroyRequest
-*/
-func (a *EmailAPIService) EmailInboundRoutesDestroy(ctx context.Context, id int32) ApiEmailInboundRoutesDestroyRequest {
-	return ApiEmailInboundRoutesDestroyRequest{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-func (a *EmailAPIService) EmailInboundRoutesDestroyExecute(r ApiEmailInboundRoutesDestroyRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailInboundRoutesDestroy")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/inbound_routes/{id}/"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
-}
-
 type ApiEmailInboundRoutesListRequest struct {
 	ctx context.Context
 	ApiService *EmailAPIService
@@ -1788,12 +1389,7 @@ func (r ApiEmailInboundRoutesListRequest) Execute() (*PaginatedInboundRouteList,
 /*
 EmailInboundRoutesList Method for EmailInboundRoutesList
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiEmailInboundRoutesListRequest
@@ -1897,136 +1493,6 @@ func (a *EmailAPIService) EmailInboundRoutesListExecute(r ApiEmailInboundRoutesL
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiEmailInboundRoutesPartialUpdateRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	id int32
-	patchedInboundRouteCreateRequest *PatchedInboundRouteCreateRequest
-}
-
-func (r ApiEmailInboundRoutesPartialUpdateRequest) PatchedInboundRouteCreateRequest(patchedInboundRouteCreateRequest PatchedInboundRouteCreateRequest) ApiEmailInboundRoutesPartialUpdateRequest {
-	r.patchedInboundRouteCreateRequest = &patchedInboundRouteCreateRequest
-	return r
-}
-
-func (r ApiEmailInboundRoutesPartialUpdateRequest) Execute() (*InboundRouteWriteResponse, *http.Response, error) {
-	return r.ApiService.EmailInboundRoutesPartialUpdateExecute(r)
-}
-
-/*
-EmailInboundRoutesPartialUpdate Method for EmailInboundRoutesPartialUpdate
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id A unique integer value identifying this inbound route.
- @return ApiEmailInboundRoutesPartialUpdateRequest
-*/
-func (a *EmailAPIService) EmailInboundRoutesPartialUpdate(ctx context.Context, id int32) ApiEmailInboundRoutesPartialUpdateRequest {
-	return ApiEmailInboundRoutesPartialUpdateRequest{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return InboundRouteWriteResponse
-func (a *EmailAPIService) EmailInboundRoutesPartialUpdateExecute(r ApiEmailInboundRoutesPartialUpdateRequest) (*InboundRouteWriteResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *InboundRouteWriteResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailInboundRoutesPartialUpdate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/inbound_routes/{id}/"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.patchedInboundRouteCreateRequest
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ApiEmailInboundRoutesRetrieveRequest struct {
 	ctx context.Context
 	ApiService *EmailAPIService
@@ -2040,12 +1506,7 @@ func (r ApiEmailInboundRoutesRetrieveRequest) Execute() (*InboundRoute, *http.Re
 /*
 EmailInboundRoutesRetrieve Method for EmailInboundRoutesRetrieve
 
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
+Inbound mail is not offered. Routes saved earlier stay readable.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id A unique integer value identifying this inbound route.
@@ -2155,14 +1616,14 @@ type ApiEmailMessagesRetrieveRequest struct {
 	messageId string
 }
 
-func (r ApiEmailMessagesRetrieveRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiEmailMessagesRetrieveRequest) Execute() (*EmailMessageDetail, *http.Response, error) {
 	return r.ApiService.EmailMessagesRetrieveExecute(r)
 }
 
 /*
 EmailMessagesRetrieve Method for EmailMessagesRetrieve
 
-Look up a single message via Postal v3 legacy API using the server's own token.
+Show what happened to one message.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param messageId
@@ -2177,13 +1638,13 @@ func (a *EmailAPIService) EmailMessagesRetrieve(ctx context.Context, messageId s
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *EmailAPIService) EmailMessagesRetrieveExecute(r ApiEmailMessagesRetrieveRequest) (map[string]interface{}, *http.Response, error) {
+//  @return EmailMessageDetail
+func (a *EmailAPIService) EmailMessagesRetrieveExecute(r ApiEmailMessagesRetrieveRequest) (*EmailMessageDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  *EmailMessageDetail
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailMessagesRetrieve")
@@ -2849,6 +2310,16 @@ func (a *EmailAPIService) EmailSendCreateExecute(r ApiEmailSendCreateRequest) (*
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v EmailSendFailure
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -3510,250 +2981,6 @@ func (a *EmailAPIService) EmailServicesCreateExecute(r ApiEmailServicesCreateReq
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiEmailServicesDedicatedIpCreateRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	id int32
-}
-
-func (r ApiEmailServicesDedicatedIpCreateRequest) Execute() (*EmailService, *http.Response, error) {
-	return r.ApiService.EmailServicesDedicatedIpCreateExecute(r)
-}
-
-/*
-EmailServicesDedicatedIpCreate Method for EmailServicesDedicatedIpCreate
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id A unique integer value identifying this email service.
- @return ApiEmailServicesDedicatedIpCreateRequest
-*/
-func (a *EmailAPIService) EmailServicesDedicatedIpCreate(ctx context.Context, id int32) ApiEmailServicesDedicatedIpCreateRequest {
-	return ApiEmailServicesDedicatedIpCreateRequest{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return EmailService
-func (a *EmailAPIService) EmailServicesDedicatedIpCreateExecute(r ApiEmailServicesDedicatedIpCreateRequest) (*EmailService, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *EmailService
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailServicesDedicatedIpCreate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/services/{id}/dedicated_ip/"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiEmailServicesDedicatedIpDestroyRequest struct {
-	ctx context.Context
-	ApiService *EmailAPIService
-	id int32
-}
-
-func (r ApiEmailServicesDedicatedIpDestroyRequest) Execute() (*EmailService, *http.Response, error) {
-	return r.ApiService.EmailServicesDedicatedIpDestroyExecute(r)
-}
-
-/*
-EmailServicesDedicatedIpDestroy Method for EmailServicesDedicatedIpDestroy
-
-Intersect the beta gate and IAM with the configured API permissions.
-
-Keeping the gate additive preserves authentication, custom-token scope,
-and OAuth scope checks when the customer-facing feature flag is open.
-Per-action permission overrides (the staff-only restore action) remain in
-the same intersection.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id A unique integer value identifying this email service.
- @return ApiEmailServicesDedicatedIpDestroyRequest
-*/
-func (a *EmailAPIService) EmailServicesDedicatedIpDestroy(ctx context.Context, id int32) ApiEmailServicesDedicatedIpDestroyRequest {
-	return ApiEmailServicesDedicatedIpDestroyRequest{
-		ApiService: a,
-		ctx: ctx,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return EmailService
-func (a *EmailAPIService) EmailServicesDedicatedIpDestroyExecute(r ApiEmailServicesDedicatedIpDestroyRequest) (*EmailService, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *EmailService
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EmailAPIService.EmailServicesDedicatedIpDestroy")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/api/email/services/{id}/dedicated_ip/"
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["tokenAuth"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ApiEmailServicesDomainsCreateRequest struct {
 	ctx context.Context
 	ApiService *EmailAPIService
@@ -4153,6 +3380,7 @@ type ApiEmailServicesMessagesRetrieveRequest struct {
 	servicePk int32
 	page *int32
 	perPage *int32
+	recipient *string
 }
 
 // Page number, starting at 1.
@@ -4167,6 +3395,12 @@ func (r ApiEmailServicesMessagesRetrieveRequest) PerPage(perPage int32) ApiEmail
 	return r
 }
 
+// Show only recipients whose address contains this text.
+func (r ApiEmailServicesMessagesRetrieveRequest) Recipient(recipient string) ApiEmailServicesMessagesRetrieveRequest {
+	r.recipient = &recipient
+	return r
+}
+
 func (r ApiEmailServicesMessagesRetrieveRequest) Execute() (*EmailMessageList, *http.Response, error) {
 	return r.ApiService.EmailServicesMessagesRetrieveExecute(r)
 }
@@ -4174,11 +3408,7 @@ func (r ApiEmailServicesMessagesRetrieveRequest) Execute() (*EmailMessageList, *
 /*
 EmailServicesMessagesRetrieve Method for EmailServicesMessagesRetrieve
 
-List recently observed messages for a customer's email service.
-
-Postal v3 legacy API exposes per-message lookups only; phclient builds the
-list locally from webhook events. Each message_id is deduped, keeping the
-most recent event_type as the message status.
+List the messages an email service sent in the last 90 days, one row per recipient.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param servicePk
@@ -4219,6 +3449,9 @@ func (a *EmailAPIService) EmailServicesMessagesRetrieveExecute(r ApiEmailService
 	}
 	if r.perPage != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "per_page", r.perPage, "form", "")
+	}
+	if r.recipient != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "recipient", r.recipient, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

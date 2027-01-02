@@ -10,18 +10,21 @@ Name | Type | Description | Notes
 **DnsSource** | [**DnsSourceEnum**](DnsSourceEnum.md) |  | [readonly] 
 **UseInbound** | **bool** |  | [readonly] 
 **DkimSelector** | **string** |  | [readonly] 
-**DkimRecord** | **string** |  | [readonly] 
-**SpfRecord** | **string** |  | [readonly] 
-**DmarcRecord** | **string** |  | [readonly] 
+**DkimRecord** | **string** | Required. TXT value for &lt;dkim_selector&gt;._domainkey.&lt;name&gt;. | [readonly] 
+**DkimPreviousSelector** | **string** |  | [readonly] 
+**DkimPreviousRetireAt** | **NullableString** |  | [readonly] 
+**ReturnPathRecord** | **string** | Required. CNAME target for psrp.&lt;name&gt;. | [readonly] 
+**SpfRecord** | **string** | Always empty. Keep your own SPF record as it is. | [readonly] 
+**DmarcRecord** | **string** | Optional. TXT value for _dmarc.&lt;name&gt; if neither it nor a parent domain has a DMARC policy. | [readonly] 
 **VerifiedAt** | **NullableString** |  | [readonly] 
 **LastCheckAt** | **NullableString** |  | [readonly] 
-**LastCheckErrors** | **interface{}** |  | [readonly] 
+**LastCheckErrors** | **[]string** |  | [readonly] 
 
 ## Methods
 
 ### NewSendingDomain
 
-`func NewSendingDomain(id int32, name string, status SendingDomainStatusEnum, dnsSource DnsSourceEnum, useInbound bool, dkimSelector string, dkimRecord string, spfRecord string, dmarcRecord string, verifiedAt NullableString, lastCheckAt NullableString, lastCheckErrors interface{}, ) *SendingDomain`
+`func NewSendingDomain(id int32, name string, status SendingDomainStatusEnum, dnsSource DnsSourceEnum, useInbound bool, dkimSelector string, dkimRecord string, dkimPreviousSelector string, dkimPreviousRetireAt NullableString, returnPathRecord string, spfRecord string, dmarcRecord string, verifiedAt NullableString, lastCheckAt NullableString, lastCheckErrors []string, ) *SendingDomain`
 
 NewSendingDomain instantiates a new SendingDomain object
 This constructor will assign default values to properties that have it defined,
@@ -176,6 +179,76 @@ and a boolean to check if the value has been set.
 SetDkimRecord sets DkimRecord field to given value.
 
 
+### GetDkimPreviousSelector
+
+`func (o *SendingDomain) GetDkimPreviousSelector() string`
+
+GetDkimPreviousSelector returns the DkimPreviousSelector field if non-nil, zero value otherwise.
+
+### GetDkimPreviousSelectorOk
+
+`func (o *SendingDomain) GetDkimPreviousSelectorOk() (*string, bool)`
+
+GetDkimPreviousSelectorOk returns a tuple with the DkimPreviousSelector field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDkimPreviousSelector
+
+`func (o *SendingDomain) SetDkimPreviousSelector(v string)`
+
+SetDkimPreviousSelector sets DkimPreviousSelector field to given value.
+
+
+### GetDkimPreviousRetireAt
+
+`func (o *SendingDomain) GetDkimPreviousRetireAt() string`
+
+GetDkimPreviousRetireAt returns the DkimPreviousRetireAt field if non-nil, zero value otherwise.
+
+### GetDkimPreviousRetireAtOk
+
+`func (o *SendingDomain) GetDkimPreviousRetireAtOk() (*string, bool)`
+
+GetDkimPreviousRetireAtOk returns a tuple with the DkimPreviousRetireAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDkimPreviousRetireAt
+
+`func (o *SendingDomain) SetDkimPreviousRetireAt(v string)`
+
+SetDkimPreviousRetireAt sets DkimPreviousRetireAt field to given value.
+
+
+### SetDkimPreviousRetireAtNil
+
+`func (o *SendingDomain) SetDkimPreviousRetireAtNil(b bool)`
+
+ SetDkimPreviousRetireAtNil sets the value for DkimPreviousRetireAt to be an explicit nil
+
+### UnsetDkimPreviousRetireAt
+`func (o *SendingDomain) UnsetDkimPreviousRetireAt()`
+
+UnsetDkimPreviousRetireAt ensures that no value is present for DkimPreviousRetireAt, not even an explicit nil
+### GetReturnPathRecord
+
+`func (o *SendingDomain) GetReturnPathRecord() string`
+
+GetReturnPathRecord returns the ReturnPathRecord field if non-nil, zero value otherwise.
+
+### GetReturnPathRecordOk
+
+`func (o *SendingDomain) GetReturnPathRecordOk() (*string, bool)`
+
+GetReturnPathRecordOk returns a tuple with the ReturnPathRecord field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReturnPathRecord
+
+`func (o *SendingDomain) SetReturnPathRecord(v string)`
+
+SetReturnPathRecord sets ReturnPathRecord field to given value.
+
+
 ### GetSpfRecord
 
 `func (o *SendingDomain) GetSpfRecord() string`
@@ -278,34 +351,24 @@ SetLastCheckAt sets LastCheckAt field to given value.
 UnsetLastCheckAt ensures that no value is present for LastCheckAt, not even an explicit nil
 ### GetLastCheckErrors
 
-`func (o *SendingDomain) GetLastCheckErrors() interface{}`
+`func (o *SendingDomain) GetLastCheckErrors() []string`
 
 GetLastCheckErrors returns the LastCheckErrors field if non-nil, zero value otherwise.
 
 ### GetLastCheckErrorsOk
 
-`func (o *SendingDomain) GetLastCheckErrorsOk() (*interface{}, bool)`
+`func (o *SendingDomain) GetLastCheckErrorsOk() (*[]string, bool)`
 
 GetLastCheckErrorsOk returns a tuple with the LastCheckErrors field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastCheckErrors
 
-`func (o *SendingDomain) SetLastCheckErrors(v interface{})`
+`func (o *SendingDomain) SetLastCheckErrors(v []string)`
 
 SetLastCheckErrors sets LastCheckErrors field to given value.
 
 
-### SetLastCheckErrorsNil
-
-`func (o *SendingDomain) SetLastCheckErrorsNil(b bool)`
-
- SetLastCheckErrorsNil sets the value for LastCheckErrors to be an explicit nil
-
-### UnsetLastCheckErrors
-`func (o *SendingDomain) UnsetLastCheckErrors()`
-
-UnsetLastCheckErrors ensures that no value is present for LastCheckErrors, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

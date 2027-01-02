@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MessageId** | **interface{}** |  | 
+**MessageId** | **string** | Id of the message to the first recipient. | 
 **QueuedAt** | **string** |  | 
-**Status** | [**EmailSendResponseStatusEnum**](EmailSendResponseStatusEnum.md) |  | 
+**Status** | [**EmailSendResponseStatusEnum**](EmailSendResponseStatusEnum.md) | Partial means that some recipients were refused. See messages.  * &#x60;queued&#x60; - queued * &#x60;partial&#x60; - partial | 
+**Messages** | [**[]SentMessage**](SentMessage.md) |  | 
 
 ## Methods
 
 ### NewEmailSendResponse
 
-`func NewEmailSendResponse(messageId interface{}, queuedAt string, status EmailSendResponseStatusEnum, ) *EmailSendResponse`
+`func NewEmailSendResponse(messageId string, queuedAt string, status EmailSendResponseStatusEnum, messages []SentMessage, ) *EmailSendResponse`
 
 NewEmailSendResponse instantiates a new EmailSendResponse object
 This constructor will assign default values to properties that have it defined,
@@ -29,34 +30,24 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetMessageId
 
-`func (o *EmailSendResponse) GetMessageId() interface{}`
+`func (o *EmailSendResponse) GetMessageId() string`
 
 GetMessageId returns the MessageId field if non-nil, zero value otherwise.
 
 ### GetMessageIdOk
 
-`func (o *EmailSendResponse) GetMessageIdOk() (*interface{}, bool)`
+`func (o *EmailSendResponse) GetMessageIdOk() (*string, bool)`
 
 GetMessageIdOk returns a tuple with the MessageId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMessageId
 
-`func (o *EmailSendResponse) SetMessageId(v interface{})`
+`func (o *EmailSendResponse) SetMessageId(v string)`
 
 SetMessageId sets MessageId field to given value.
 
 
-### SetMessageIdNil
-
-`func (o *EmailSendResponse) SetMessageIdNil(b bool)`
-
- SetMessageIdNil sets the value for MessageId to be an explicit nil
-
-### UnsetMessageId
-`func (o *EmailSendResponse) UnsetMessageId()`
-
-UnsetMessageId ensures that no value is present for MessageId, not even an explicit nil
 ### GetQueuedAt
 
 `func (o *EmailSendResponse) GetQueuedAt() string`
@@ -95,6 +86,26 @@ and a boolean to check if the value has been set.
 `func (o *EmailSendResponse) SetStatus(v EmailSendResponseStatusEnum)`
 
 SetStatus sets Status field to given value.
+
+
+### GetMessages
+
+`func (o *EmailSendResponse) GetMessages() []SentMessage`
+
+GetMessages returns the Messages field if non-nil, zero value otherwise.
+
+### GetMessagesOk
+
+`func (o *EmailSendResponse) GetMessagesOk() (*[]SentMessage, bool)`
+
+GetMessagesOk returns a tuple with the Messages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMessages
+
+`func (o *EmailSendResponse) SetMessages(v []SentMessage)`
+
+SetMessages sets Messages field to given value.
 
 
 

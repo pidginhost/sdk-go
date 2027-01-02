@@ -26,9 +26,9 @@ type InboundRoute struct {
 	Domain int32 `json:"domain"`
 	Pattern string `json:"pattern"`
 	Mode ModeEnum `json:"mode"`
-	WebhookUrl *string `json:"webhook_url,omitempty"`
-	ForwardTo *string `json:"forward_to,omitempty"`
-	Active *bool `json:"active,omitempty"`
+	WebhookUrl string `json:"webhook_url"`
+	ForwardTo string `json:"forward_to"`
+	Active bool `json:"active"`
 	CreatedAt string `json:"created_at"`
 }
 
@@ -38,12 +38,15 @@ type _InboundRoute InboundRoute
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInboundRoute(id int32, domain int32, pattern string, mode ModeEnum, createdAt string) *InboundRoute {
+func NewInboundRoute(id int32, domain int32, pattern string, mode ModeEnum, webhookUrl string, forwardTo string, active bool, createdAt string) *InboundRoute {
 	this := InboundRoute{}
 	this.Id = id
 	this.Domain = domain
 	this.Pattern = pattern
 	this.Mode = mode
+	this.WebhookUrl = webhookUrl
+	this.ForwardTo = forwardTo
+	this.Active = active
 	this.CreatedAt = createdAt
 	return &this
 }
@@ -152,100 +155,76 @@ func (o *InboundRoute) SetMode(v ModeEnum) {
 	o.Mode = v
 }
 
-// GetWebhookUrl returns the WebhookUrl field value if set, zero value otherwise.
+// GetWebhookUrl returns the WebhookUrl field value
 func (o *InboundRoute) GetWebhookUrl() string {
-	if o == nil || IsNil(o.WebhookUrl) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.WebhookUrl
+
+	return o.WebhookUrl
 }
 
-// GetWebhookUrlOk returns a tuple with the WebhookUrl field value if set, nil otherwise
+// GetWebhookUrlOk returns a tuple with the WebhookUrl field value
 // and a boolean to check if the value has been set.
 func (o *InboundRoute) GetWebhookUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.WebhookUrl) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WebhookUrl, true
+	return &o.WebhookUrl, true
 }
 
-// HasWebhookUrl returns a boolean if a field has been set.
-func (o *InboundRoute) HasWebhookUrl() bool {
-	if o != nil && !IsNil(o.WebhookUrl) {
-		return true
-	}
-
-	return false
-}
-
-// SetWebhookUrl gets a reference to the given string and assigns it to the WebhookUrl field.
+// SetWebhookUrl sets field value
 func (o *InboundRoute) SetWebhookUrl(v string) {
-	o.WebhookUrl = &v
+	o.WebhookUrl = v
 }
 
-// GetForwardTo returns the ForwardTo field value if set, zero value otherwise.
+// GetForwardTo returns the ForwardTo field value
 func (o *InboundRoute) GetForwardTo() string {
-	if o == nil || IsNil(o.ForwardTo) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ForwardTo
+
+	return o.ForwardTo
 }
 
-// GetForwardToOk returns a tuple with the ForwardTo field value if set, nil otherwise
+// GetForwardToOk returns a tuple with the ForwardTo field value
 // and a boolean to check if the value has been set.
 func (o *InboundRoute) GetForwardToOk() (*string, bool) {
-	if o == nil || IsNil(o.ForwardTo) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ForwardTo, true
+	return &o.ForwardTo, true
 }
 
-// HasForwardTo returns a boolean if a field has been set.
-func (o *InboundRoute) HasForwardTo() bool {
-	if o != nil && !IsNil(o.ForwardTo) {
-		return true
-	}
-
-	return false
-}
-
-// SetForwardTo gets a reference to the given string and assigns it to the ForwardTo field.
+// SetForwardTo sets field value
 func (o *InboundRoute) SetForwardTo(v string) {
-	o.ForwardTo = &v
+	o.ForwardTo = v
 }
 
-// GetActive returns the Active field value if set, zero value otherwise.
+// GetActive returns the Active field value
 func (o *InboundRoute) GetActive() bool {
-	if o == nil || IsNil(o.Active) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Active
+
+	return o.Active
 }
 
-// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// GetActiveOk returns a tuple with the Active field value
 // and a boolean to check if the value has been set.
 func (o *InboundRoute) GetActiveOk() (*bool, bool) {
-	if o == nil || IsNil(o.Active) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Active, true
+	return &o.Active, true
 }
 
-// HasActive returns a boolean if a field has been set.
-func (o *InboundRoute) HasActive() bool {
-	if o != nil && !IsNil(o.Active) {
-		return true
-	}
-
-	return false
-}
-
-// SetActive gets a reference to the given bool and assigns it to the Active field.
+// SetActive sets field value
 func (o *InboundRoute) SetActive(v bool) {
-	o.Active = &v
+	o.Active = v
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -286,15 +265,9 @@ func (o InboundRoute) ToMap() (map[string]interface{}, error) {
 	toSerialize["domain"] = o.Domain
 	toSerialize["pattern"] = o.Pattern
 	toSerialize["mode"] = o.Mode
-	if !IsNil(o.WebhookUrl) {
-		toSerialize["webhook_url"] = o.WebhookUrl
-	}
-	if !IsNil(o.ForwardTo) {
-		toSerialize["forward_to"] = o.ForwardTo
-	}
-	if !IsNil(o.Active) {
-		toSerialize["active"] = o.Active
-	}
+	toSerialize["webhook_url"] = o.WebhookUrl
+	toSerialize["forward_to"] = o.ForwardTo
+	toSerialize["active"] = o.Active
 	toSerialize["created_at"] = o.CreatedAt
 	return toSerialize, nil
 }
@@ -308,6 +281,9 @@ func (o *InboundRoute) UnmarshalJSON(data []byte) (err error) {
 		"domain",
 		"pattern",
 		"mode",
+		"webhook_url",
+		"forward_to",
+		"active",
 		"created_at",
 	}
 

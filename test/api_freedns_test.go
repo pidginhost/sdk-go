@@ -34,6 +34,18 @@ func Test_pidginhostsdk_FreednsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FreednsAPIService FreednsDnsAddDomainCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.FreednsAPI.FreednsDnsAddDomainCreate(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test FreednsAPIService FreednsDnsAddRecordCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -70,6 +82,18 @@ func Test_pidginhostsdk_FreednsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FreednsAPIService FreednsDnsExternalDomainsList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.FreednsAPI.FreednsDnsExternalDomainsList(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test FreednsAPIService FreednsDnsList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -87,6 +111,18 @@ func Test_pidginhostsdk_FreednsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.FreednsAPI.FreednsDnsRecordsList(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test FreednsAPIService FreednsDnsRemoveDomainCreate", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.FreednsAPI.FreednsDnsRemoveDomainCreate(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

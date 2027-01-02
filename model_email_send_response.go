@@ -22,9 +22,12 @@ var _ MappedNullable = &EmailSendResponse{}
 
 // EmailSendResponse struct for EmailSendResponse
 type EmailSendResponse struct {
-	MessageId interface{} `json:"message_id"`
+	// Id of the message to the first recipient.
+	MessageId string `json:"message_id"`
 	QueuedAt string `json:"queued_at"`
+	// Partial means that some recipients were refused. See messages.  * `queued` - queued * `partial` - partial
 	Status EmailSendResponseStatusEnum `json:"status"`
+	Messages []SentMessage `json:"messages"`
 }
 
 type _EmailSendResponse EmailSendResponse
@@ -33,11 +36,12 @@ type _EmailSendResponse EmailSendResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEmailSendResponse(messageId interface{}, queuedAt string, status EmailSendResponseStatusEnum) *EmailSendResponse {
+func NewEmailSendResponse(messageId string, queuedAt string, status EmailSendResponseStatusEnum, messages []SentMessage) *EmailSendResponse {
 	this := EmailSendResponse{}
 	this.MessageId = messageId
 	this.QueuedAt = queuedAt
 	this.Status = status
+	this.Messages = messages
 	return &this
 }
 
@@ -50,10 +54,9 @@ func NewEmailSendResponseWithDefaults() *EmailSendResponse {
 }
 
 // GetMessageId returns the MessageId field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *EmailSendResponse) GetMessageId() interface{} {
+func (o *EmailSendResponse) GetMessageId() string {
 	if o == nil {
-		var ret interface{}
+		var ret string
 		return ret
 	}
 
@@ -62,16 +65,15 @@ func (o *EmailSendResponse) GetMessageId() interface{} {
 
 // GetMessageIdOk returns a tuple with the MessageId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EmailSendResponse) GetMessageIdOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.MessageId) {
+func (o *EmailSendResponse) GetMessageIdOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.MessageId, true
 }
 
 // SetMessageId sets field value
-func (o *EmailSendResponse) SetMessageId(v interface{}) {
+func (o *EmailSendResponse) SetMessageId(v string) {
 	o.MessageId = v
 }
 
@@ -123,6 +125,30 @@ func (o *EmailSendResponse) SetStatus(v EmailSendResponseStatusEnum) {
 	o.Status = v
 }
 
+// GetMessages returns the Messages field value
+func (o *EmailSendResponse) GetMessages() []SentMessage {
+	if o == nil {
+		var ret []SentMessage
+		return ret
+	}
+
+	return o.Messages
+}
+
+// GetMessagesOk returns a tuple with the Messages field value
+// and a boolean to check if the value has been set.
+func (o *EmailSendResponse) GetMessagesOk() ([]SentMessage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Messages, true
+}
+
+// SetMessages sets field value
+func (o *EmailSendResponse) SetMessages(v []SentMessage) {
+	o.Messages = v
+}
+
 func (o EmailSendResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -133,11 +159,10 @@ func (o EmailSendResponse) MarshalJSON() ([]byte, error) {
 
 func (o EmailSendResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.MessageId != nil {
-		toSerialize["message_id"] = o.MessageId
-	}
+	toSerialize["message_id"] = o.MessageId
 	toSerialize["queued_at"] = o.QueuedAt
 	toSerialize["status"] = o.Status
+	toSerialize["messages"] = o.Messages
 	return toSerialize, nil
 }
 
@@ -149,6 +174,7 @@ func (o *EmailSendResponse) UnmarshalJSON(data []byte) (err error) {
 		"message_id",
 		"queued_at",
 		"status",
+		"messages",
 	}
 
 	allProperties := make(map[string]interface{})

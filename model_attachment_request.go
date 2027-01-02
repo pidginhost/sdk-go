@@ -24,6 +24,7 @@ var _ MappedNullable = &AttachmentRequest{}
 type AttachmentRequest struct {
 	Name string `json:"name"`
 	ContentType string `json:"content_type"`
+	// The file, encoded in base64.
 	Data string `json:"data"`
 }
 

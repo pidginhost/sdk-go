@@ -16,17 +16,19 @@ import (
 	"fmt"
 )
 
-// EmailSendResponseStatusEnum * `queued` - queued
+// EmailSendResponseStatusEnum * `queued` - queued * `partial` - partial
 type EmailSendResponseStatusEnum string
 
 // List of EmailSendResponseStatusEnum
 const (
 	EMAILSENDRESPONSESTATUSENUM_QUEUED EmailSendResponseStatusEnum = "queued"
+	EMAILSENDRESPONSESTATUSENUM_PARTIAL EmailSendResponseStatusEnum = "partial"
 )
 
 // All allowed values of EmailSendResponseStatusEnum enum
 var AllowedEmailSendResponseStatusEnumEnumValues = []EmailSendResponseStatusEnum{
 	"queued",
+	"partial",
 }
 
 func (v *EmailSendResponseStatusEnum) UnmarshalJSON(src []byte) error {

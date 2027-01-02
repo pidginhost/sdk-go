@@ -28,12 +28,19 @@ type SendingDomain struct {
 	DnsSource DnsSourceEnum `json:"dns_source"`
 	UseInbound bool `json:"use_inbound"`
 	DkimSelector string `json:"dkim_selector"`
+	// Required. TXT value for <dkim_selector>._domainkey.<name>.
 	DkimRecord string `json:"dkim_record"`
+	DkimPreviousSelector string `json:"dkim_previous_selector"`
+	DkimPreviousRetireAt NullableString `json:"dkim_previous_retire_at"`
+	// Required. CNAME target for psrp.<name>.
+	ReturnPathRecord string `json:"return_path_record"`
+	// Always empty. Keep your own SPF record as it is.
 	SpfRecord string `json:"spf_record"`
+	// Optional. TXT value for _dmarc.<name> if neither it nor a parent domain has a DMARC policy.
 	DmarcRecord string `json:"dmarc_record"`
 	VerifiedAt NullableString `json:"verified_at"`
 	LastCheckAt NullableString `json:"last_check_at"`
-	LastCheckErrors interface{} `json:"last_check_errors"`
+	LastCheckErrors []string `json:"last_check_errors"`
 }
 
 type _SendingDomain SendingDomain
@@ -42,7 +49,7 @@ type _SendingDomain SendingDomain
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSendingDomain(id int32, name string, status SendingDomainStatusEnum, dnsSource DnsSourceEnum, useInbound bool, dkimSelector string, dkimRecord string, spfRecord string, dmarcRecord string, verifiedAt NullableString, lastCheckAt NullableString, lastCheckErrors interface{}) *SendingDomain {
+func NewSendingDomain(id int32, name string, status SendingDomainStatusEnum, dnsSource DnsSourceEnum, useInbound bool, dkimSelector string, dkimRecord string, dkimPreviousSelector string, dkimPreviousRetireAt NullableString, returnPathRecord string, spfRecord string, dmarcRecord string, verifiedAt NullableString, lastCheckAt NullableString, lastCheckErrors []string) *SendingDomain {
 	this := SendingDomain{}
 	this.Id = id
 	this.Name = name
@@ -51,6 +58,9 @@ func NewSendingDomain(id int32, name string, status SendingDomainStatusEnum, dns
 	this.UseInbound = useInbound
 	this.DkimSelector = dkimSelector
 	this.DkimRecord = dkimRecord
+	this.DkimPreviousSelector = dkimPreviousSelector
+	this.DkimPreviousRetireAt = dkimPreviousRetireAt
+	this.ReturnPathRecord = returnPathRecord
 	this.SpfRecord = spfRecord
 	this.DmarcRecord = dmarcRecord
 	this.VerifiedAt = verifiedAt
@@ -235,6 +245,80 @@ func (o *SendingDomain) SetDkimRecord(v string) {
 	o.DkimRecord = v
 }
 
+// GetDkimPreviousSelector returns the DkimPreviousSelector field value
+func (o *SendingDomain) GetDkimPreviousSelector() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DkimPreviousSelector
+}
+
+// GetDkimPreviousSelectorOk returns a tuple with the DkimPreviousSelector field value
+// and a boolean to check if the value has been set.
+func (o *SendingDomain) GetDkimPreviousSelectorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DkimPreviousSelector, true
+}
+
+// SetDkimPreviousSelector sets field value
+func (o *SendingDomain) SetDkimPreviousSelector(v string) {
+	o.DkimPreviousSelector = v
+}
+
+// GetDkimPreviousRetireAt returns the DkimPreviousRetireAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *SendingDomain) GetDkimPreviousRetireAt() string {
+	if o == nil || o.DkimPreviousRetireAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DkimPreviousRetireAt.Get()
+}
+
+// GetDkimPreviousRetireAtOk returns a tuple with the DkimPreviousRetireAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SendingDomain) GetDkimPreviousRetireAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DkimPreviousRetireAt.Get(), o.DkimPreviousRetireAt.IsSet()
+}
+
+// SetDkimPreviousRetireAt sets field value
+func (o *SendingDomain) SetDkimPreviousRetireAt(v string) {
+	o.DkimPreviousRetireAt.Set(&v)
+}
+
+// GetReturnPathRecord returns the ReturnPathRecord field value
+func (o *SendingDomain) GetReturnPathRecord() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ReturnPathRecord
+}
+
+// GetReturnPathRecordOk returns a tuple with the ReturnPathRecord field value
+// and a boolean to check if the value has been set.
+func (o *SendingDomain) GetReturnPathRecordOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ReturnPathRecord, true
+}
+
+// SetReturnPathRecord sets field value
+func (o *SendingDomain) SetReturnPathRecord(v string) {
+	o.ReturnPathRecord = v
+}
+
 // GetSpfRecord returns the SpfRecord field value
 func (o *SendingDomain) GetSpfRecord() string {
 	if o == nil {
@@ -336,10 +420,9 @@ func (o *SendingDomain) SetLastCheckAt(v string) {
 }
 
 // GetLastCheckErrors returns the LastCheckErrors field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *SendingDomain) GetLastCheckErrors() interface{} {
+func (o *SendingDomain) GetLastCheckErrors() []string {
 	if o == nil {
-		var ret interface{}
+		var ret []string
 		return ret
 	}
 
@@ -348,16 +431,15 @@ func (o *SendingDomain) GetLastCheckErrors() interface{} {
 
 // GetLastCheckErrorsOk returns a tuple with the LastCheckErrors field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SendingDomain) GetLastCheckErrorsOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.LastCheckErrors) {
+func (o *SendingDomain) GetLastCheckErrorsOk() ([]string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return &o.LastCheckErrors, true
+	return o.LastCheckErrors, true
 }
 
 // SetLastCheckErrors sets field value
-func (o *SendingDomain) SetLastCheckErrors(v interface{}) {
+func (o *SendingDomain) SetLastCheckErrors(v []string) {
 	o.LastCheckErrors = v
 }
 
@@ -378,13 +460,14 @@ func (o SendingDomain) ToMap() (map[string]interface{}, error) {
 	toSerialize["use_inbound"] = o.UseInbound
 	toSerialize["dkim_selector"] = o.DkimSelector
 	toSerialize["dkim_record"] = o.DkimRecord
+	toSerialize["dkim_previous_selector"] = o.DkimPreviousSelector
+	toSerialize["dkim_previous_retire_at"] = o.DkimPreviousRetireAt.Get()
+	toSerialize["return_path_record"] = o.ReturnPathRecord
 	toSerialize["spf_record"] = o.SpfRecord
 	toSerialize["dmarc_record"] = o.DmarcRecord
 	toSerialize["verified_at"] = o.VerifiedAt.Get()
 	toSerialize["last_check_at"] = o.LastCheckAt.Get()
-	if o.LastCheckErrors != nil {
-		toSerialize["last_check_errors"] = o.LastCheckErrors
-	}
+	toSerialize["last_check_errors"] = o.LastCheckErrors
 	return toSerialize, nil
 }
 
@@ -400,6 +483,9 @@ func (o *SendingDomain) UnmarshalJSON(data []byte) (err error) {
 		"use_inbound",
 		"dkim_selector",
 		"dkim_record",
+		"dkim_previous_selector",
+		"dkim_previous_retire_at",
+		"return_path_record",
 		"spf_record",
 		"dmarc_record",
 		"verified_at",

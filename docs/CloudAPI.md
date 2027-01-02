@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**CloudBucketsList**](CloudAPI.md#CloudBucketsList) | **Get** /api/cloud/buckets/ | 
 [**CloudBucketsResizeCreate**](CloudAPI.md#CloudBucketsResizeCreate) | **Post** /api/cloud/buckets/{id}/resize/ | 
 [**CloudBucketsRetrieve**](CloudAPI.md#CloudBucketsRetrieve) | **Get** /api/cloud/buckets/{id}/ | 
+[**CloudBucketsRetryProvisionCreate**](CloudAPI.md#CloudBucketsRetryProvisionCreate) | **Post** /api/cloud/buckets/{id}/retry-provision/ | 
 [**CloudBucketsVisibilityCreate**](CloudAPI.md#CloudBucketsVisibilityCreate) | **Post** /api/cloud/buckets/{id}/visibility/ | 
 [**CloudFirewallRulesSetCreate**](CloudAPI.md#CloudFirewallRulesSetCreate) | **Post** /api/cloud/firewall-rules-set/ | 
 [**CloudFirewallRulesSetDestroy**](CloudAPI.md#CloudFirewallRulesSetDestroy) | **Delete** /api/cloud/firewall-rules-set/{id}/ | 
@@ -697,6 +698,76 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCloudBucketsRetrieveRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**Bucket**](Bucket.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CloudBucketsRetryProvisionCreate
+
+> Bucket CloudBucketsRetryProvisionCreate(ctx, id).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/pidginhost/sdk-go"
+)
+
+func main() {
+	id := int32(56) // int32 | A unique integer value identifying this S3 bucket.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CloudAPI.CloudBucketsRetryProvisionCreate(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CloudAPI.CloudBucketsRetryProvisionCreate``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CloudBucketsRetryProvisionCreate`: Bucket
+	fmt.Fprintf(os.Stdout, "Response from `CloudAPI.CloudBucketsRetryProvisionCreate`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** | A unique integer value identifying this S3 bucket. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCloudBucketsRetryProvisionCreateRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

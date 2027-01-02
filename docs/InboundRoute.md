@@ -6,18 +6,18 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **int32** |  | [readonly] 
 **Domain** | **int32** |  | [readonly] 
-**Pattern** | **string** |  | 
-**Mode** | [**ModeEnum**](ModeEnum.md) |  | 
-**WebhookUrl** | Pointer to **string** |  | [optional] 
-**ForwardTo** | Pointer to **string** |  | [optional] 
-**Active** | Pointer to **bool** |  | [optional] 
+**Pattern** | **string** |  | [readonly] 
+**Mode** | [**ModeEnum**](ModeEnum.md) |  | [readonly] 
+**WebhookUrl** | **string** |  | [readonly] 
+**ForwardTo** | **string** |  | [readonly] 
+**Active** | **bool** |  | [readonly] 
 **CreatedAt** | **string** |  | [readonly] 
 
 ## Methods
 
 ### NewInboundRoute
 
-`func NewInboundRoute(id int32, domain int32, pattern string, mode ModeEnum, createdAt string, ) *InboundRoute`
+`func NewInboundRoute(id int32, domain int32, pattern string, mode ModeEnum, webhookUrl string, forwardTo string, active bool, createdAt string, ) *InboundRoute`
 
 NewInboundRoute instantiates a new InboundRoute object
 This constructor will assign default values to properties that have it defined,
@@ -131,11 +131,6 @@ and a boolean to check if the value has been set.
 
 SetWebhookUrl sets WebhookUrl field to given value.
 
-### HasWebhookUrl
-
-`func (o *InboundRoute) HasWebhookUrl() bool`
-
-HasWebhookUrl returns a boolean if a field has been set.
 
 ### GetForwardTo
 
@@ -156,11 +151,6 @@ and a boolean to check if the value has been set.
 
 SetForwardTo sets ForwardTo field to given value.
 
-### HasForwardTo
-
-`func (o *InboundRoute) HasForwardTo() bool`
-
-HasForwardTo returns a boolean if a field has been set.
 
 ### GetActive
 
@@ -181,11 +171,6 @@ and a boolean to check if the value has been set.
 
 SetActive sets Active field to given value.
 
-### HasActive
-
-`func (o *InboundRoute) HasActive() bool`
-
-HasActive returns a boolean if a field has been set.
 
 ### GetCreatedAt
 

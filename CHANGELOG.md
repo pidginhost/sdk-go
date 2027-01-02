@@ -5,6 +5,53 @@ All notable changes to the PidginHost Go SDK are documented here.
 This SDK is auto-generated from the [PidginHost API schema](https://www.pidginhost.com/api/schema/).
 Version bumps reflect schema changes, not hand-written code changes.
 
+## v0.24.0
+
+### Added
+
+- `CloudBucketsRetryProvisionCreate` starts the creation of a failed bucket
+  again.
+- `FreednsDnsAddDomainCreate`, `FreednsDnsExternalDomainsList` and
+  `FreednsDnsRemoveDomainCreate` manage DNS for domains registered elsewhere.
+- `EmailDomainsDestroy` deletes a sending domain.
+- `EmailServicesMessagesRetrieve` filters by `Recipient`, and each message
+  shows its recipient and the reason of a failure.
+- `EmailSendResponse` has `Messages`, the result for each recipient. Its
+  status is `partial` when some were refused.
+- HTTP 503 responses when sending email can include a result for each
+  recipient.
+- Sending domains show the previous DKIM selector and when you can remove
+  its DNS record.
+
+### Changed
+
+- **Breaking.** Calling `Execute()` on `EmailMessagesRetrieve` now returns
+  a `*EmailMessageDetail` in place of a map.
+- **Breaking.** `NewEmailSendResponse`, `NewEmailMessageSummary`,
+  `NewSendingDomain` and `NewInboundRoute` take the new required fields.
+- **Breaking.** Email send results require `Messages` and a string
+  `MessageId` identifying the first recipient's message.
+- **Breaking.** Message summaries require `Recipient` and `Reason`, and
+  `Status` must be a value from `EmailMessageStatusEnum`.
+- **Breaking.** Sending domains require `DkimPreviousSelector`,
+  `ReturnPathRecord` and a nullable `DkimPreviousRetireAt`.
+- **Breaking.** Sending domain checks now report `LastCheckErrors` as a list
+  of strings.
+- **Breaking.** Saved inbound routes require `WebhookUrl`, `ForwardTo` and
+  `Active`.
+- Publish the required return-path CNAME using `ReturnPathRecord` and leave
+  your SPF record unchanged.
+
+### Removed
+
+- **Breaking.** You can still read saved inbound routes, but the SDK no longer
+  includes `EmailDomainsInboundRoutesCreate`, `EmailInboundRoutesCreate`,
+  `EmailInboundRoutesPartialUpdate`, `EmailInboundRoutesDestroy` or
+  `EmailDomainsToggleInboundCreate`.
+- **Breaking.** The dedicated sending IP calls
+  `EmailServicesDedicatedIpCreate` and `EmailServicesDedicatedIpDestroy` are
+  gone.
+
 ## v0.23.0
 
 ### Added

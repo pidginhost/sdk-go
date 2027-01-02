@@ -5,14 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MessageId** | **string** |  | 
-**Status** | **string** |  | 
+**Recipient** | **string** |  | 
+**Status** | [**EmailMessageStatusEnum**](EmailMessageStatusEnum.md) |  | 
+**Reason** | **string** | Why the message is delayed or was not delivered. Empty otherwise. | 
 **LastEventAt** | **string** |  | 
 
 ## Methods
 
 ### NewEmailMessageSummary
 
-`func NewEmailMessageSummary(messageId string, status string, lastEventAt string, ) *EmailMessageSummary`
+`func NewEmailMessageSummary(messageId string, recipient string, status EmailMessageStatusEnum, reason string, lastEventAt string, ) *EmailMessageSummary`
 
 NewEmailMessageSummary instantiates a new EmailMessageSummary object
 This constructor will assign default values to properties that have it defined,
@@ -47,24 +49,64 @@ and a boolean to check if the value has been set.
 SetMessageId sets MessageId field to given value.
 
 
+### GetRecipient
+
+`func (o *EmailMessageSummary) GetRecipient() string`
+
+GetRecipient returns the Recipient field if non-nil, zero value otherwise.
+
+### GetRecipientOk
+
+`func (o *EmailMessageSummary) GetRecipientOk() (*string, bool)`
+
+GetRecipientOk returns a tuple with the Recipient field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecipient
+
+`func (o *EmailMessageSummary) SetRecipient(v string)`
+
+SetRecipient sets Recipient field to given value.
+
+
 ### GetStatus
 
-`func (o *EmailMessageSummary) GetStatus() string`
+`func (o *EmailMessageSummary) GetStatus() EmailMessageStatusEnum`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *EmailMessageSummary) GetStatusOk() (*string, bool)`
+`func (o *EmailMessageSummary) GetStatusOk() (*EmailMessageStatusEnum, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *EmailMessageSummary) SetStatus(v string)`
+`func (o *EmailMessageSummary) SetStatus(v EmailMessageStatusEnum)`
 
 SetStatus sets Status field to given value.
+
+
+### GetReason
+
+`func (o *EmailMessageSummary) GetReason() string`
+
+GetReason returns the Reason field if non-nil, zero value otherwise.
+
+### GetReasonOk
+
+`func (o *EmailMessageSummary) GetReasonOk() (*string, bool)`
+
+GetReasonOk returns a tuple with the Reason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReason
+
+`func (o *EmailMessageSummary) SetReason(v string)`
+
+SetReason sets Reason field to given value.
 
 
 ### GetLastEventAt

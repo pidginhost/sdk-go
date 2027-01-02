@@ -85,16 +85,15 @@ func Test_pidginhostsdk_EmailAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test EmailAPIService EmailDomainsInboundRoutesCreate", func(t *testing.T) {
+	t.Run("Test EmailAPIService EmailDomainsDestroy", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var domainPk int32
+		var id int32
 
-		resp, httpRes, err := apiClient.EmailAPI.EmailDomainsInboundRoutesCreate(context.Background(), domainPk).Execute()
+		httpRes, err := apiClient.EmailAPI.EmailDomainsDestroy(context.Background(), id).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -153,20 +152,6 @@ func Test_pidginhostsdk_EmailAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test EmailAPIService EmailDomainsToggleInboundCreate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id int32
-
-		resp, httpRes, err := apiClient.EmailAPI.EmailDomainsToggleInboundCreate(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test EmailAPIService EmailDomainsVerifyCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -181,50 +166,11 @@ func Test_pidginhostsdk_EmailAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test EmailAPIService EmailInboundRoutesCreate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.EmailAPI.EmailInboundRoutesCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test EmailAPIService EmailInboundRoutesDestroy", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id int32
-
-		httpRes, err := apiClient.EmailAPI.EmailInboundRoutesDestroy(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test EmailAPIService EmailInboundRoutesList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.EmailAPI.EmailInboundRoutesList(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test EmailAPIService EmailInboundRoutesPartialUpdate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id int32
-
-		resp, httpRes, err := apiClient.EmailAPI.EmailInboundRoutesPartialUpdate(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -384,34 +330,6 @@ func Test_pidginhostsdk_EmailAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.EmailAPI.EmailServicesCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test EmailAPIService EmailServicesDedicatedIpCreate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id int32
-
-		resp, httpRes, err := apiClient.EmailAPI.EmailServicesDedicatedIpCreate(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test EmailAPIService EmailServicesDedicatedIpDestroy", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id int32
-
-		resp, httpRes, err := apiClient.EmailAPI.EmailServicesDedicatedIpDestroy(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
